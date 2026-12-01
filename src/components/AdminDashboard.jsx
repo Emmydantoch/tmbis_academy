@@ -95,6 +95,7 @@ export default function AdminDashboard() {
     { icon: 'how_to_reg', label: 'Old Student Registrations', to: '/admin/registrations' },
     { icon: 'school', label: 'Courses', to: '/admin/courses' },
     { icon: 'library_books', label: 'Academic Management', to: '/admin/academics' },
+    { icon: 'quiz', label: 'Exams & Tests', to: '/admin/exams' },
     { icon: 'account_balance_wallet', label: 'Finances', to: '/admin/payments' },
     { icon: 'assessment', label: 'Reports', to: '/admin/reports' },
   ];

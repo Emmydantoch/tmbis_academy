@@ -17,6 +17,7 @@ const navItems = [
   { icon: 'people', label: 'Users', to: '/admin/users' },
   { icon: 'school', label: 'Courses', to: '/admin/courses' },
   { icon: 'library_books', label: 'Academic Management', to: '/admin/academics' },
+  { icon: 'quiz', label: 'Exams & Tests', to: '/admin/exams' },
   { icon: 'account_balance_wallet', label: 'Payments', to: '/admin/payments' },
   { icon: 'assessment', label: 'Reports', to: '/admin/reports' },
 ];

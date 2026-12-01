@@ -230,8 +230,8 @@ export default function ExamView() {
           <span className="material-symbols-outlined text-5xl text-error mb-4">error</span>
           <h2 className="text-xl font-bold mb-2">Unable to load exam</h2>
           <p className="text-on-surface-variant mb-6">{loadError || 'No questions found.'}</p>
-          <Link to="/dashboard" className="px-6 py-3 bg-primary text-on-primary rounded-2xl font-bold">
-            Back to Dashboard
+          <Link to="/dashboard/exams" className="px-6 py-3 bg-primary text-on-primary rounded-2xl font-bold">
+            Back to Exams &amp; Tests
           </Link>
         </div>
       </div>
@@ -261,8 +261,8 @@ export default function ExamView() {
             </div>
           )}
 
-          <Link to="/dashboard" className="inline-block px-8 py-3 bg-primary text-on-primary rounded-2xl font-bold">
-            Go to Dashboard
+          <Link to="/dashboard/exams" className="inline-block px-8 py-3 bg-primary text-on-primary rounded-2xl font-bold">
+            Back to Exams &amp; Tests
           </Link>
         </div>
       </div>
@@ -424,7 +424,7 @@ export default function ExamView() {
             <h3 className="text-2xl font-bold mb-4">Any rough work on paper?</h3>
             <p className="text-on-surface-variant mb-6">
               If you used handwritten workings, you can upload a photo or scan before submitting your exam.
-              If not, you can proceed without uploading.
+              Your uploaded workings will only be visible to the lecturer who set this exam.
             </p>
 
             <div className="space-y-4 mb-8">

@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import api from '../api/axios';
 
 export default function LecturerGrades() {
+  const [searchParams] = useSearchParams();
+  const initialExam = searchParams.get('exam') || 'all';
   const [attempts, setAttempts] = useState([]);
-  const [selectedExam, setSelectedExam] = useState('all');
+  const [selectedExam, setSelectedExam] = useState(initialExam);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState('');
@@ -154,15 +157,34 @@ export default function LecturerGrades() {
           {visibleAttempts.map((attempt) => (
             <article key={attempt.id} className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="text-xs uppercase tracking-widest text-primary">{attempt.exam_title}</p>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="text-xs uppercase tracking-widest text-primary">{attempt.exam_title}</p>
+                  {attempt.course && (
+                    <span className="rounded-md bg-surface-container px-2 py-0.5 text-xs text-on-surface-variant">
+                      {attempt.course}
+                    </span>
+                  )}
+                  {attempt.department && (
+                    <span className="rounded-md bg-surface-container px-2 py-0.5 text-xs text-on-surface-variant">
+                      {attempt.department}{attempt.level ? ` · L${attempt.level}` : ''}
+                    </span>
+                  )}
+                </div>
                 <h3 className="mt-1 text-lg font-bold text-on-surface">{attempt.student_name}</h3>
-                <p className="text-sm text-on-surface-variant">{attempt.student_email} · {attempt.percentage}% ({attempt.score}/{attempt.total_points})</p>
+                <p className="text-sm text-on-surface-variant">
+                  {[attempt.student_matric_no, attempt.student_email].filter(Boolean).join(' · ')} · {attempt.percentage}% ({attempt.score}/{attempt.total_points})
+                </p>
               </div>
               {attempt.working_paper_url ? (
                 <a href={attempt.working_paper_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:brightness-110">
                   <span className="material-symbols-outlined text-base">open_in_new</span>
                   Open rough work
                 </a>
+              ) : attempt.working_paper_restricted ? (
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface-variant">
+                  <span className="material-symbols-outlined text-sm">lock</span>
+                  Rough work private (question setter only)
+                </span>
               ) : <span className="text-sm text-on-surface-variant">No rough work uploaded</span>}
             </article>
           ))}

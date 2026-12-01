@@ -34,6 +34,7 @@ import StudyStudio from './components/StudyStudio';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
 import SessionTimeoutManager from './components/SessionTimeoutManager';
+import ExamsPortal from './components/ExamsPortal';
 
 function App() {
   return (
@@ -60,6 +61,7 @@ function App() {
           <Route path="profile" element={<StudentProfile />} />
           <Route path="live-session" element={<LiveSession />} />
           <Route path="payment" element={<Payment />} />  
+          <Route path="exams" element={<ExamsPortal />} />
           <Route path="exams/:examId" element={<ExamView />} />
           <Route path="resources" element={<Resources />} />
           <Route path="library" element={<Library />} />
@@ -82,6 +84,7 @@ function App() {
         <Route path="/admin/registrations" element={<ProtectedAdminRoute><AdminUsers pendingOldStudentRegistrationsOnly /></ProtectedAdminRoute>} />
         <Route path="/admin/courses" element={<ProtectedAdminRoute><AdminCourses /></ProtectedAdminRoute>} />
         <Route path="/admin/academics" element={<ProtectedAdminRoute><AdminAcademics /></ProtectedAdminRoute>} />
+        <Route path="/admin/exams" element={<ProtectedAdminRoute><ExamsPortal inAdminLayout /></ProtectedAdminRoute>} />
         <Route path="/admin/payments" element={<ProtectedAdminRoute><AdminPayments /></ProtectedAdminRoute>} />
         <Route path="/admin/reports" element={<ProtectedAdminRoute><AdminReports /></ProtectedAdminRoute>} />
         <Route path="/admin/settings" element={<ProtectedAdminRoute><AdminSettings /></ProtectedAdminRoute>} />
