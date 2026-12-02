@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import api from '../api/axios';
 import SidebarLayout from './SidebarLayout';
+import AdminTimetableTab from './AdminTimetableTab';
 
 const emptyCatalogForm = {
   department: '',
@@ -26,6 +27,7 @@ const tabs = [
   { id: 'curricula', label: 'Curriculum Repository', icon: 'menu_book' },
   { id: 'lecturers', label: 'Lecturer Directory', icon: 'groups' },
   { id: 'allocation', label: 'Course Allocation', icon: 'assignment_ind' },
+  { id: 'timetable', label: 'Lecture Timetable', icon: 'calendar_month' },
 ];
 
 export default function AdminAcademics() {
@@ -38,6 +40,8 @@ export default function AdminAcademics() {
   const [assignmentDepartments, setAssignmentDepartments] = useState([]);
   const [lecturers, setLecturers] = useState([]);
   const [allocations, setAllocations] = useState([]);
+  const [timetableSlots, setTimetableSlots] = useState([]);
+  const [timetableSemesters, setTimetableSemesters] = useState([]);
   const [courseFilters, setCourseFilters] = useState(emptyCatalogForm);
   const [courseForm, setCourseForm] = useState(emptyCatalogForm);
   const [courseFile, setCourseFile] = useState(null);
@@ -58,11 +62,12 @@ export default function AdminAcademics() {
 
   const loadData = async () => {
     try {
-      const [catalogResponse, lecturerResponse, allocationResponse] =
+      const [catalogResponse, lecturerResponse, allocationResponse, timetableResponse] =
         await Promise.all([
           api.get('auth/admin-academic/courses/'),
           api.get('auth/admin-academic/lecturers/'),
           api.get('auth/admin-academic/allocations/'),
+          api.get('auth/admin-academic/timetable/'),
         ]);
       setCourses(catalogResponse.data.courses || []);
       setDepartments(catalogResponse.data.departments || []);
@@ -74,6 +79,8 @@ export default function AdminAcademics() {
       );
       setLecturers(lecturerResponse.data.lecturers || []);
       setAllocations(allocationResponse.data.allocations || []);
+      setTimetableSlots(timetableResponse.data.timetable || []);
+      setTimetableSemesters(timetableResponse.data.semesters || []);
       setError('');
     } catch (requestError) {
       console.error('Unable to load academic administration data:', requestError);
@@ -432,6 +439,24 @@ export default function AdminAcademics() {
                   onSubmit={createAllocation}
                   onRemove={removeAllocation}
                   saving={savingAllocation}
+                />
+              </section>
+            )}
+            {activeTab === 'timetable' && (
+              <section
+                id="academic-panel-timetable"
+                role="tabpanel"
+                aria-labelledby="academic-tab-timetable"
+              >
+                <AdminTimetableTab
+                  slots={timetableSlots}
+                  semesters={timetableSemesters}
+                  departments={departments}
+                  levels={levels}
+                  lecturers={lecturers}
+                  onRefresh={loadData}
+                  onSuccess={setSuccess}
+                  onError={setError}
                 />
               </section>
             )}

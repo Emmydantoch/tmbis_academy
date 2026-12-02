@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import api from '../api/axios';
+import TimetableSection from './TimetableSection';
 
 export default function Dashboard({ userRole = "student" }) {
   const [storedUser] = useState(() => {
@@ -21,6 +22,9 @@ export default function Dashboard({ userRole = "student" }) {
   const [coursesError, setCoursesError] = useState('');
   const [dismissedAccessDeniedKey, setDismissedAccessDeniedKey] = useState(null);
   const [lecturerAssignments, setLecturerAssignments] = useState([]);
+  const [timetable, setTimetable] = useState([]);
+  const [timetableLoading, setTimetableLoading] = useState(true);
+  const [timetableError, setTimetableError] = useState('');
   const [upcomingSession, setUpcomingSession] = useState(null);
   const [sessionsLoading, setSessionsLoading] = useState(true);
   const accessDeniedMsg =
@@ -66,6 +70,35 @@ export default function Dashboard({ userRole = "student" }) {
       })
       .finally(() => {
         if (active) setSessionsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [currentRole]);
+
+  // Fetch class/teaching timetable for students & lecturers
+  useEffect(() => {
+    const endpoint =
+      currentRole === 'lecturer'
+        ? 'auth/lecturer/timetable/'
+        : 'auth/student/timetable/';
+
+    let active = true;
+    setTimetableLoading(true);
+    api.get(endpoint)
+      .then(({ data }) => {
+        if (active) {
+          setTimetable(data.timetable || []);
+          setTimetableError('');
+        }
+      })
+      .catch((requestError) => {
+        console.error('Unable to load timetable:', requestError);
+        if (active) setTimetableError('Unable to load lecture timetable right now.');
+      })
+      .finally(() => {
+        if (active) setTimetableLoading(false);
       });
 
     return () => {
@@ -270,6 +303,17 @@ export default function Dashboard({ userRole = "student" }) {
                   )}
                 </>
               )}
+
+              {/* Weekly Lecture / Teaching Timetable */}
+              <div className="pt-4 border-t border-outline-variant/60">
+                <TimetableSection
+                  slots={timetable}
+                  loading={timetableLoading}
+                  error={timetableError}
+                  mode={currentRole}
+                  title={currentRole === 'lecturer' ? 'My Teaching Timetable' : 'My Lecture Timetable'}
+                />
+              </div>
             </div>
 
           {/* Sidebar Widgets */}
@@ -302,8 +346,10 @@ export default function Dashboard({ userRole = "student" }) {
                   No live sessions scheduled for the next 24 hours.
                 </p>
                 <Link to="/dashboard/live-session" className="mt-6 w-full border border-outline-variant text-on-surface py-3.5 rounded-xl font-medium flex items-center justify-center gap-2 hover:border-primary">
-                  <span className="material-symbols-outlined">add</span>
-                  Schedule Session
+                  <span className="material-symbols-outlined">
+                    {currentRole === 'lecturer' ? 'add' : 'videocam'}
+                  </span>
+                  {currentRole === 'lecturer' ? 'Schedule Session' : 'View Live Sessions'}
                 </Link>
               </div>
             )}
