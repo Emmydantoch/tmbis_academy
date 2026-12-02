@@ -216,15 +216,15 @@ export default function AdminSettings() {
                     type="button"
                     onClick={saveSettings}
                     disabled={saving || settingsLoading}
-                    className="rounded-2xl bg-primary px-8 py-3 font-bold text-on-primary transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-2xl bg-primary px-3.5 py-2 sm:px-6 md:px-8 sm:py-3 text-xs sm:text-sm md:text-base font-bold text-on-primary transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
                 >
                     {saving ? 'Saving…' : 'Save Changes'}
                 </button>
             }
         >
-            <div className="flex flex-1 overflow-hidden">
-                <nav className="w-72 border-r border-outline-variant p-6 flex flex-col gap-2 overflow-y-auto bg-surface-container-low">
-                <p className="px-4 text-xs uppercase tracking-widest text-on-surface-variant mb-4">Configuration</p>
+            <div className="flex flex-col lg:flex-row flex-1 overflow-hidden">
+                <nav className="w-full lg:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-outline-variant p-3 sm:p-4 lg:p-6 flex flex-row lg:flex-col gap-2 overflow-x-auto bg-surface-container-low">
+                <p className="hidden lg:block px-4 text-xs uppercase tracking-widest text-on-surface-variant mb-4">Configuration</p>
 
                 <TabButton
                     icon="settings_suggest"
@@ -252,7 +252,7 @@ export default function AdminSettings() {
                 />
                 </nav>
 
-                <div className="flex-1 overflow-y-auto p-10">
+                <div className="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 lg:p-10">
                 {error && (
                     <div className="mb-6 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
                         {error}
@@ -331,10 +331,11 @@ export default function AdminSettings() {
     function TabButton({ icon, label, active, onClick }) {
     return (
         <button 
+            type="button"
             onClick={onClick}
-            className={`flex items-center gap-3 w-full text-left px-5 py-4 rounded-2xl transition-all ${active ? 'bg-primary text-on-primary font-medium' : 'hover:bg-surface-container text-on-surface-variant'}`}
+            className={`flex shrink-0 items-center gap-2 sm:gap-3 lg:w-full text-left px-3.5 py-2.5 lg:px-5 lg:py-4 rounded-xl lg:rounded-2xl text-sm lg:text-base whitespace-nowrap transition-all ${active ? 'bg-primary text-on-primary font-medium' : 'hover:bg-surface-container text-on-surface-variant'}`}
         >
-            <span className="material-symbols-outlined">{icon}</span>
+            <span className="material-symbols-outlined text-lg lg:text-xl">{icon}</span>
             <span>{label}</span>
         </button>
     );
@@ -587,8 +588,8 @@ export default function AdminSettings() {
     function AppearanceSettings({ theme, onThemeChange }) {
     return (
     <div className="max-w-3xl">
-        <h3 className="font-headline-lg text-headline-lg text-primary mb-8">Appearance Customization</h3>
-        <div className="bg-surface-container p-10 rounded-3xl">
+        <h3 className="font-headline-lg text-2xl sm:text-headline-lg text-primary mb-6 sm:mb-8">Appearance Customization</h3>
+        <div className="bg-surface-container p-5 sm:p-8 lg:p-10 rounded-3xl">
         <label className="block text-sm text-on-surface-variant mb-6">INTERFACE THEME</label>
         <p className="mb-6 text-sm text-on-surface-variant">
             Theme changes are saved automatically in this browser.
@@ -616,7 +617,7 @@ export default function AdminSettings() {
 
     function ToggleItem({ label, description, checked, onChange }) {
     return (
-    <div className="flex items-center justify-between py-6 border-b border-outline-variant/10 last:border-0">
+    <div className="flex flex-wrap items-center justify-between gap-3 py-5 sm:py-6 border-b border-outline-variant/10 last:border-0">
         <div>
         <p className="font-medium">{label}</p>
         <p className="text-sm text-on-surface-variant">{description}</p>
@@ -637,7 +638,7 @@ export default function AdminSettings() {
 
     function NotificationCard({ title, desc, enabled, onEdit }) {
     return (
-    <div className="bg-surface-container p-8 rounded-3xl flex justify-between items-center border border-outline-variant">
+    <div className="bg-surface-container p-5 sm:p-8 rounded-3xl flex flex-wrap justify-between items-center gap-4 border border-outline-variant">
         <div>
         <p className="font-bold text-on-surface">{title}</p>
         <p className="text-sm text-on-surface-variant">{desc}</p>

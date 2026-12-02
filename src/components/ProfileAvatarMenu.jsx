@@ -168,7 +168,7 @@ export default function ProfileAvatarMenu({
         <section
           role="dialog"
           aria-label="Profile menu"
-          className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-xl"
+          className="absolute right-0 z-50 mt-2 w-[min(16rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-xl"
         >
           <div className="border-b border-outline-variant px-4 py-3">
             <p className="truncate text-sm font-semibold text-on-surface">{userName}</p>

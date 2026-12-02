@@ -583,7 +583,7 @@ export default function ExamsPortal({ inAdminLayout = false }) {
 
           {/* Questions Builder */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-bold text-on-surface">
                 Questions ({questions.length})
               </h3>

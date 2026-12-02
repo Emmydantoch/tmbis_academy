@@ -144,8 +144,8 @@ export default function Registration() {
           <span className="material-symbols-outlined text-base">arrow_back</span>
           Back to Home
         </Link>
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-on-surface">
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-on-surface">
             {activeTab === 'student' ? 'Registration' : 'Lecturer Registration'}
           </h1>
           <p className="mt-2 text-sm text-on-surface-variant">
@@ -155,7 +155,7 @@ export default function Registration() {
           </p>
         </div>
 
-        <div className="mb-8 grid grid-cols-2 gap-3" role="tablist" aria-label="Registration type">
+        <div className="mb-8 grid grid-cols-2 gap-2 sm:gap-3" role="tablist" aria-label="Registration type">
           <button
             type="button"
             role="tab"

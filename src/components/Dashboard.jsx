@@ -147,7 +147,7 @@ export default function Dashboard({ userRole = "student" }) {
       {/* Access Denied Banner */}
       {accessDeniedMsg && (
         <div
-          className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-error text-on-error px-6 py-3 rounded-2xl shadow-2xl animate-bounce-in"
+          className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-lg flex flex-wrap items-center gap-3 bg-error text-on-error px-4 sm:px-6 py-3 rounded-2xl shadow-2xl animate-bounce-in text-sm sm:text-base"
           role="alert"
         >
           <span className="material-symbols-outlined">lock</span>
@@ -158,14 +158,14 @@ export default function Dashboard({ userRole = "student" }) {
       {/* Password Setup Banner */}
       {needsPassword && (
         <div
-          className="fixed top-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-primary text-on-primary px-6 py-3 rounded-2xl shadow-2xl"
+          className="fixed top-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-lg flex flex-wrap items-center gap-2 sm:gap-3 bg-primary text-on-primary px-4 sm:px-6 py-3 rounded-2xl shadow-2xl text-sm sm:text-base"
           role="alert"
         >
           <span className="material-symbols-outlined">lock_open</span>
           <span className="font-medium">You haven't set a password yet.</span>
           <Link
             to="/dashboard/change-password"
-            className="ml-2 underline font-bold hover:opacity-80 transition-opacity"
+            className="sm:ml-2 underline font-bold hover:opacity-80 transition-opacity"
           >
             Set Password Now
           </Link>
@@ -173,9 +173,9 @@ export default function Dashboard({ userRole = "student" }) {
       )}
 
       {/* Dashboard Content */}
-      <div className="p-6 md:p-10 max-w-[1400px] mx-auto">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-on-surface">
+      <div className="p-4 sm:p-6 md:p-10 max-w-[1400px] mx-auto">
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-on-surface break-words">
             Welcome back, {userName}!
           </h2>
           <p className="text-on-surface-variant mt-1">

@@ -48,14 +48,14 @@ export default function AdminCourses() {
       showSearch
       searchPlaceholder="Search courses..."
     >
-      <div className="p-6 md:p-10 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
         {error && (
           <div className="mb-6 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
             {error}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-10">
           <MiniStat label="Programs" value={loading ? '…' : formatNumber(summary.total_programs)} />
           <MiniStat label="Applications" value={loading ? '…' : formatNumber(summary.total_applications)} />
           <MiniStat label="Accepted" value={loading ? '…' : formatNumber(summary.accepted)} />
@@ -63,24 +63,25 @@ export default function AdminCourses() {
         </div>
 
         <div className="bg-surface-container rounded-3xl overflow-hidden border border-outline-variant">
-          <table className="w-full">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[580px]">
             <thead>
               <tr className="border-b border-outline-variant">
-                <th className="text-left px-6 py-5 text-xs uppercase tracking-widest text-on-surface-variant">Program</th>
-                <th className="text-left px-6 py-5 text-xs uppercase tracking-widest text-on-surface-variant">Applications</th>
-                <th className="text-left px-6 py-5 text-xs uppercase tracking-widest text-on-surface-variant">Accepted</th>
-                <th className="text-left px-6 py-5 text-xs uppercase tracking-widest text-on-surface-variant">Pending</th>
-                <th className="text-left px-6 py-5 text-xs uppercase tracking-widest text-on-surface-variant">Completion</th>
+                <th className="text-left px-4 sm:px-6 py-4 sm:py-5 text-xs uppercase tracking-widest text-on-surface-variant">Program</th>
+                <th className="text-left px-4 sm:px-6 py-4 sm:py-5 text-xs uppercase tracking-widest text-on-surface-variant">Applications</th>
+                <th className="text-left px-4 sm:px-6 py-4 sm:py-5 text-xs uppercase tracking-widest text-on-surface-variant">Accepted</th>
+                <th className="text-left px-4 sm:px-6 py-4 sm:py-5 text-xs uppercase tracking-widest text-on-surface-variant">Pending</th>
+                <th className="text-left px-4 sm:px-6 py-4 sm:py-5 text-xs uppercase tracking-widest text-on-surface-variant">Completion</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/10">
               {courses.map((course) => (
                 <tr key={course.name} className="hover:bg-surface-container-high transition-colors">
-                  <td className="px-6 py-5 font-medium text-on-surface">{course.name}</td>
-                  <td className="px-6 py-5 text-on-surface-variant">{course.applications}</td>
-                  <td className="px-6 py-5 text-primary">{course.accepted}</td>
-                  <td className="px-6 py-5 text-secondary">{course.pending}</td>
-                  <td className="px-6 py-5">
+                  <td className="px-4 sm:px-6 py-4 sm:py-5 font-medium text-on-surface">{course.name}</td>
+                  <td className="px-4 sm:px-6 py-4 sm:py-5 text-on-surface-variant">{course.applications}</td>
+                  <td className="px-4 sm:px-6 py-4 sm:py-5 text-primary">{course.accepted}</td>
+                  <td className="px-4 sm:px-6 py-4 sm:py-5 text-secondary">{course.pending}</td>
+                  <td className="px-4 sm:px-6 py-4 sm:py-5">
                     <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
                       {course.completion_rate}%
                     </span>
@@ -89,6 +90,7 @@ export default function AdminCourses() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </SidebarLayout>

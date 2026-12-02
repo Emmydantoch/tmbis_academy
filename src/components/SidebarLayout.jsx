@@ -53,18 +53,18 @@ export default function SidebarLayout({
             />
         )}
 
-        <nav className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 fixed left-0 top-0 z-40 flex w-64 flex-col h-screen bg-surface-container-low border-r border-outline-variant p-4 transition-transform duration-300`}>
+        <nav className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 fixed left-0 top-0 z-40 flex w-64 max-w-[85vw] flex-col h-dvh bg-surface-container-low border-r border-outline-variant p-4 transition-transform duration-300`}>
         <div className="mb-8 px-2">
             <div className="flex items-center gap-3">
                 {logo && (
                     <img src={logo} alt="" className="h-10 w-10 shrink-0 rounded-lg bg-surface object-contain p-1" />
                 )}
-                <h1 className="font-headline-lg font-bold text-primary">{displayTitle}</h1>
+                <h1 className="font-headline-lg text-lg sm:text-xl font-bold text-primary truncate">{displayTitle}</h1>
             </div>
             <p className="text-on-surface-variant text-sm">{subtitle}</p>
         </div>
 
-        <div className="flex-1 space-y-1">
+        <div className="flex-1 space-y-1 overflow-y-auto">
             {navItems.map((item) => {
             const isActive = item.active || (item.to && location.pathname === item.to);
             return (
@@ -111,30 +111,30 @@ export default function SidebarLayout({
         </div>
         </nav>
 
-        <div className="flex-1 md:ml-64">
-        <header className="sticky top-0 z-10 flex h-16 items-center border-b border-outline-variant bg-surface px-6">
-            <div className="flex flex-1 items-center gap-4">
+        <div className="flex-1 min-w-0 md:ml-64">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-2 sm:gap-4 border-b border-outline-variant bg-surface px-3 sm:px-6">
+            <div className="flex flex-1 min-w-0 items-center gap-2 sm:gap-4">
             <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="rounded-full p-2 hover:bg-surface-container md:hidden"
+                className="shrink-0 rounded-full p-2 hover:bg-surface-container md:hidden"
                 onClick={() => setMobileMenuOpen(true)}
             >
                 <span className="material-symbols-outlined">menu</span>
             </button>
-            <h1 className="font-headline-md text-headline-md font-bold text-primary">{headerTitle}</h1>
+            <h1 className="truncate font-headline-md text-base sm:text-xl md:text-headline-md font-bold text-primary">{headerTitle}</h1>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             {showSearch && (
-                <div className="relative hidden sm:block">
+                <div className="relative hidden lg:block">
                 <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">
                     search
                 </span>
                 <input
                     type="text"
                     placeholder={searchPlaceholder}
-                    className="w-72 rounded-full border border-outline-variant bg-surface-container-lowest py-2 pl-10 pr-4 focus:border-primary focus:outline-none"
+                    className="w-56 xl:w-72 rounded-full border border-outline-variant bg-surface-container-lowest py-2 pl-10 pr-4 focus:border-primary focus:outline-none"
                 />
                 </div>
             )}

@@ -161,17 +161,17 @@ export default function StudyStudio() {
       : 'Listen to notes';
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto">
-      <div className="bg-surface-container rounded-3xl p-10 mb-10 border border-outline-variant">
-        <h2 className="text-4xl font-bold text-primary mb-3">Study Studio</h2>
-        <p className="text-on-surface-variant text-lg max-w-2xl">
+    <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
+      <div className="bg-surface-container rounded-3xl p-6 sm:p-10 mb-8 sm:mb-10 border border-outline-variant">
+        <h2 className="text-2xl sm:text-4xl font-bold text-primary mb-2 sm:mb-3">Study Studio</h2>
+        <p className="text-on-surface-variant text-base sm:text-lg max-w-2xl">
           Turn notes and library materials into clear summaries or practice flashcards.
         </p>
       </div>
 
       <form onSubmit={handleGenerate} className="space-y-6 mb-12">
         {/* Mode */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
           {[
             ['summary', 'Summary'],
             ['flashcards', 'Flashcards'],
@@ -282,12 +282,12 @@ export default function StudyStudio() {
           />
           <div className="mt-3 flex flex-wrap items-center gap-3">
             {voices.length > 0 && (
-              <label className="flex items-center gap-2 text-xs text-on-surface-variant">
+              <label className="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant max-w-full">
                 Voice
                 <select
                   value={selectedVoice}
                   onChange={(e) => setSelectedVoice(e.target.value)}
-                  className="max-w-[220px] rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1.5 text-on-surface outline-none focus:border-primary"
+                  className="w-full sm:w-auto sm:max-w-[220px] rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1.5 text-on-surface outline-none focus:border-primary"
                 >
                   {voices.map((voice) => (
                     <option key={voice.voiceURI} value={voice.voiceURI}>

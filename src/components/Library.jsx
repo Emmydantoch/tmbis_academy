@@ -141,16 +141,16 @@ export default function Library() {
   );
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
       {/* Hero Banner */}
-      <div className="bg-surface-container rounded-3xl p-10 mb-12 flex flex-col md:flex-row items-center gap-10 border border-outline-variant">
-        <div className="flex-1">
-          <h2 className="text-4xl font-bold text-primary mb-4">Library & Resources</h2>
-          <p className="text-on-surface-variant text-lg max-w-md">
+      <div className="bg-surface-container rounded-3xl p-6 sm:p-10 mb-8 sm:mb-12 flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-10 border border-outline-variant">
+        <div className="flex-1 min-w-0">
+          <h2 className="text-2xl sm:text-4xl font-bold text-primary mb-3 sm:mb-4">Library & Resources</h2>
+          <p className="text-on-surface-variant text-base sm:text-lg max-w-md">
             Access a vast ocean of technical knowledge. From peer-reviewed papers to interactive lecture notes.
           </p>
         </div>
-        <div className="text-7xl opacity-20">📚</div>
+        <div className="text-5xl sm:text-7xl opacity-20 hidden sm:block">📚</div>
       </div>
 
       {/* Search */}
@@ -186,7 +186,7 @@ export default function Library() {
 
       {/* Upload Section — restricted to admins and lecturers only */}
       {canUpload ? (
-        <div className="bg-surface-container p-8 rounded-3xl border border-outline-variant mb-12">
+        <div className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant mb-8 sm:mb-12">
           <div className="flex items-center gap-4 mb-6">
             <span className="material-symbols-outlined text-4xl text-primary">upload_file</span>
             <div>

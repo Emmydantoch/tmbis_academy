@@ -26,6 +26,8 @@ export default function Payment() {
   const [paymentReference, setPaymentReference] = useState(null);
   const [paymentStatus, setPaymentStatus] = useState(null);
   const [statusError, setStatusError] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const insideDashboardLayout = location.pathname.startsWith('/dashboard');
   const selectedProgramme = PROGRAMME_TYPES.find(
     (programme) => programme.value === modeOfEntry
   );
@@ -117,86 +119,31 @@ export default function Payment() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-background text-on-surface flex">
-      {/* Sidebar */}
-      <nav className="hidden md:flex w-64 flex-col h-screen bg-surface-container-low border-r border-outline-variant fixed left-0 top-0 z-20 p-4">
-        <div className="mb-8 px-2">
-          <h1 className="font-headline-lg font-bold text-primary">EKSU Portal</h1>
-          <p className="text-on-surface-variant text-sm">Student Portal</p>
-        </div>
-
-        <div className="flex-1 space-y-1">
-          <Link
-            to="/dashboard"
-            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
-          >
-            <span>Dashboard</span>
-          </Link>
-
-          <Link
-            to="/"
-            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
-          >
-            <span>Home</span>
-          </Link>
-          <Link
-            to="/dashboard/payment"
-            className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-primary text-on-primary transition-all"
-          >
-            <span>Payments</span>
-          </Link>
-
-
-          <Link
-            to="/contact"
-            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
-          >
-            <span>Contact Us</span>
-          </Link>
-        </div>
-
-        <div className="mt-auto pt-6 border-t border-outline-variant space-y-1">
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
-          >
-            <span>Logout</span>
-          </button>
-        </div>
-      </nav>
-
-      {/* Main content */}
-      <div className="flex-1 md:ml-64">
-        <header className="h-16 bg-surface border-b border-outline-variant flex items-center px-6 sticky top-0 z-10">
-          <h1 className="font-headline-md font-bold text-primary">Payments &amp; Billing</h1>
-        </header>
-
-        <div className="p-6 md:p-10 max-w-7xl mx-auto space-y-10">
+  const paymentContent = (
+        <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto space-y-6 sm:space-y-10">
           {/* Balance Summary */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 bg-surface-container p-8 rounded-2xl border border-outline-variant">
-              <p className="uppercase tracking-widest text-primary-fixed text-sm font-medium">
+            <div className="lg:col-span-2 bg-surface-container p-5 sm:p-8 rounded-2xl border border-outline-variant">
+              <p className="uppercase tracking-widest text-primary-fixed text-xs sm:text-sm font-medium">
                 Semester Fees
               </p>
-              <h2 className="text-5xl font-bold text-primary mt-2 mb-4">
+              <h2 className="text-3xl sm:text-5xl font-bold text-primary mt-2 mb-4 break-words">
                 {formatCurrency(selectedProgramme?.fee || 0)}
               </h2>
-              <div className="flex items-center gap-4">
-                <div className="bg-surface-container-high text-on-surface px-4 py-2 rounded-full text-sm">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                <div className="bg-surface-container-high text-on-surface px-4 py-2 rounded-full text-xs sm:text-sm">
                   Tuition paid: {formatCurrency(Number(paymentStatus?.tuition_paid || 0))}
                 </div>
-                <p className="text-on-surface-variant">
+                <p className="text-sm text-on-surface-variant">
                   Exam fee: {paymentStatus?.exam_fee_paid ? 'Paid' : 'Unpaid'}
                 </p>
               </div>
             </div>
 
-            <div className="bg-surface-container-high p-8 rounded-2xl border border-outline-variant flex flex-col justify-center">
+            <div className="bg-surface-container-high p-5 sm:p-8 rounded-2xl border border-outline-variant flex flex-col justify-center">
               <h3 className="font-semibold mb-4">Upcoming</h3>
               <div className="space-y-6">
-                <div className="flex justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <p>Programme tuition fee</p>
                     <p className="text-sm text-on-surface-variant">
@@ -207,7 +154,7 @@ export default function Payment() {
                     {formatCurrency(selectedProgramme?.fee || 0)}
                   </p>
                 </div>
-                <div className="flex justify-between opacity-75">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 opacity-75">
                   <div>
                     <p>Exam Fee</p>
                     <p className="text-sm text-on-surface-variant">
@@ -223,11 +170,11 @@ export default function Payment() {
           </div>
 
           {/* Make Payment Section */}
-          <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
-            <div className="xl:col-span-3 bg-surface-container p-8 rounded-2xl border border-outline-variant">
-              <div className="flex justify-between items-center mb-8">
-                <h3 className="text-2xl font-bold text-primary">Make a Payment</h3>
-                <div className="text-sm text-on-surface-variant">
+          <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 sm:gap-8">
+            <div className="xl:col-span-3 bg-surface-container p-5 sm:p-8 rounded-2xl border border-outline-variant">
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-6 sm:mb-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-primary">Make a Payment</h3>
+                <div className="text-xs sm:text-sm text-on-surface-variant">
                   Secure payment via Paystack
                 </div>
               </div>
@@ -330,7 +277,7 @@ export default function Payment() {
 
                   <div className="rounded-2xl bg-surface-container-lowest border border-outline-variant p-4">
                     <p className="text-sm text-on-surface-variant">Step {step} of 2</p>
-                    <div className="mt-3 grid grid-cols-2 gap-3 text-sm text-on-surface">
+                    <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-on-surface">
                       <div className={`rounded-2xl p-3 ${step === 1 ? 'bg-primary/10 border border-primary' : 'bg-surface-container'}`}>
                         <p className="font-semibold">1. Enter details</p>
                         <p className="text-on-surface-variant">Amount and purpose</p>
@@ -355,7 +302,7 @@ export default function Payment() {
                     <div className="space-y-6">
                       <div className="flex flex-col gap-2">
                         <p className="text-sm font-semibold text-on-surface">Select payment method</p>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <button
                             type="button"
                             onClick={() => setPaymentMethod('card')}
@@ -468,19 +415,100 @@ export default function Payment() {
             </div>
 
             {/* Right Column */}
-            <div className="xl:col-span-2 space-y-8">
-              <div className="bg-surface-container-high p-8 rounded-2xl border border-outline-variant">
-                <h3 className="font-bold text-lg mb-6">Saved Payment Methods</h3>
+            <div className="xl:col-span-2 space-y-6 sm:space-y-8">
+              <div className="bg-surface-container-high p-5 sm:p-8 rounded-2xl border border-outline-variant">
+                <h3 className="font-bold text-lg mb-4 sm:mb-6">Saved Payment Methods</h3>
                 <p className="text-on-surface-variant text-sm">No saved methods yet.</p>
               </div>
 
-              <div className="bg-surface-container p-8 rounded-2xl border border-outline-variant">
-                <h3 className="font-bold text-lg mb-6">Recent Transactions</h3>
+              <div className="bg-surface-container p-5 sm:p-8 rounded-2xl border border-outline-variant">
+                <h3 className="font-bold text-lg mb-4 sm:mb-6">Recent Transactions</h3>
                 <p className="text-on-surface-variant text-sm">No transactions yet.</p>
               </div>
             </div>
           </div>
         </div>
+  );
+
+  if (insideDashboardLayout) {
+    return paymentContent;
+  }
+
+  return (
+    <div className="min-h-screen bg-background text-on-surface flex">
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <nav className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 flex w-64 max-w-[85vw] flex-col h-dvh bg-surface-container-low border-r border-outline-variant fixed left-0 top-0 z-40 md:z-20 p-4 transition-transform duration-300`}>
+        <div className="mb-8 px-2">
+          <h1 className="font-headline-lg font-bold text-primary">EKSU Portal</h1>
+          <p className="text-on-surface-variant text-sm">Student Portal</p>
+        </div>
+
+        <div className="flex-1 space-y-1 overflow-y-auto">
+          <Link
+            to="/dashboard"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
+          >
+            <span>Dashboard</span>
+          </Link>
+
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
+          >
+            <span>Home</span>
+          </Link>
+          <Link
+            to="/dashboard/payment"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-primary text-on-primary transition-all"
+          >
+            <span>Payments</span>
+          </Link>
+
+          <Link
+            to="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all"
+          >
+            <span>Contact Us</span>
+          </Link>
+        </div>
+
+        <div className="mt-auto pt-6 border-t border-outline-variant space-y-1">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex w-full items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all text-left"
+          >
+            <span>Logout</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Main content */}
+      <div className="flex-1 min-w-0 md:ml-64">
+        <header className="h-16 bg-surface border-b border-outline-variant flex items-center gap-3 px-4 sm:px-6 sticky top-0 z-10">
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            onClick={() => setMobileMenuOpen(true)}
+            className="md:hidden shrink-0 p-2 rounded-full hover:bg-surface-container"
+          >
+            <span className="material-symbols-outlined">menu</span>
+          </button>
+          <h1 className="truncate font-headline-md text-base sm:text-xl font-bold text-primary">Payments &amp; Billing</h1>
+        </header>
+
+        {paymentContent}
       </div>
     </div>
   );

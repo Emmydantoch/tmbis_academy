@@ -39,11 +39,11 @@ export default function Resources() {
   ];
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
       {/* Page Intro */}
-      <div className="mb-12">
-        <h2 className="font-headline-xl text-headline-xl text-primary mb-3">Academic Insights</h2>
-        <p className="text-on-surface-variant max-w-2xl text-lg">
+      <div className="mb-8 sm:mb-12">
+        <h2 className="font-headline-xl text-3xl sm:text-headline-xl text-primary mb-3">Academic Insights</h2>
+        <p className="text-on-surface-variant max-w-2xl text-base sm:text-lg">
           The latest from EKSU: Student successes, pedagogical shifts, and platform evolution designed for the deep-focus technical professional.
         </p>
       </div>
@@ -66,15 +66,15 @@ export default function Resources() {
       </div>
 
       {/* Featured Hero */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-        <div className="lg:col-span-8 group relative overflow-hidden rounded-3xl aspect-video bg-surface-container-high border border-outline-variant hover:border-primary transition-all">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-12 sm:mb-16">
+        <div className="lg:col-span-8 group relative overflow-hidden rounded-3xl min-h-[280px] sm:aspect-video bg-surface-container-high border border-outline-variant hover:border-primary transition-all">
           <div className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700" 
               style={{ backgroundImage: "url('https://lh3.googleusercontent.com/...')" }} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-          <div className="absolute bottom-0 left-0 p-8 w-full">
-            <span className="bg-primary/90 text-on-primary text-xs px-4 py-2 rounded-full">Featured Update</span>
-            <h3 className="text-3xl font-bold text-white mt-4 leading-tight">The Future of Asynchronous Collaboration in STEM Education</h3>
-            <p className="text-white/80 mt-3 max-w-xl">How our new collaborative IDE integration is bridging the gap between isolated study and team-based research.</p>
+          <div className="relative sm:absolute sm:bottom-0 sm:left-0 p-5 sm:p-8 w-full flex flex-col justify-end min-h-[280px] sm:min-h-0">
+            <span className="self-start bg-primary/90 text-on-primary text-xs px-4 py-2 rounded-full">Featured Update</span>
+            <h3 className="text-xl sm:text-3xl font-bold text-white mt-4 leading-tight">The Future of Asynchronous Collaboration in STEM Education</h3>
+            <p className="text-sm sm:text-base text-white/80 mt-3 max-w-xl">How our new collaborative IDE integration is bridging the gap between isolated study and team-based research.</p>
           </div>
         </div>
 
@@ -115,17 +115,17 @@ export default function Resources() {
       </div>
 
       {/* Newsletter */}
-      <div className="mt-20 bg-gradient-to-br from-surface-container-high to-surface-container-low rounded-3xl p-12 text-center border border-primary/20">
-        <h3 className="text-3xl font-bold mb-4">Deep Insights, Delivered</h3>
-        <p className="max-w-md mx-auto text-on-surface-variant mb-8">Join 15,000+ researchers receiving our bi-weekly dispatch on the technical edge of education.</p>
+      <div className="mt-14 sm:mt-20 bg-gradient-to-br from-surface-container-high to-surface-container-low rounded-3xl p-6 sm:p-10 md:p-12 text-center border border-primary/20">
+        <h3 className="text-2xl sm:text-3xl font-bold mb-4">Deep Insights, Delivered</h3>
+        <p className="max-w-md mx-auto text-on-surface-variant mb-6 sm:mb-8">Join 15,000+ researchers receiving our bi-weekly dispatch on the technical edge of education.</p>
         
-        <div className="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+        <div className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 sm:gap-4">
           <input 
             type="email" 
             placeholder="professional@email.com" 
-            className="flex-1 bg-surface-container border border-outline-variant rounded-2xl px-6 py-4 focus:border-primary focus:outline-none" 
+            className="flex-1 bg-surface-container border border-outline-variant rounded-2xl px-4 sm:px-6 py-3.5 sm:py-4 focus:border-primary focus:outline-none" 
           />
-          <button className="bg-primary text-on-primary px-10 py-4 rounded-2xl font-bold hover:brightness-110 transition-all">
+          <button className="bg-primary text-on-primary px-6 sm:px-10 py-3.5 sm:py-4 rounded-2xl font-bold hover:brightness-110 transition-all">
             Subscribe
           </button>
         </div>

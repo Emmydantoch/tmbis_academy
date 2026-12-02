@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EKSU_LOGO_URL } from '../constants/branding';
 
@@ -11,6 +11,7 @@ function getStoredUser() {
 }
 
 export default function LandingPage() {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const accessToken = localStorage.getItem('access_token');
   const user = getStoredUser();
   const isLoggedIn = Boolean(
@@ -65,19 +66,19 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background text-on-surface">
       {/* Header */}
       <header className="sticky top-0 z-50 w-full border-b border-outline-variant/10 bg-surface transition-all duration-200 ease-in-out">
-        <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-margin-desktop">
-          <div className="flex items-center gap-base">
+        <nav className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-2 px-margin-mobile md:px-margin-desktop">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-base">
             <img
               src={EKSU_LOGO_URL}
               alt="EKSU logo"
-              className="h-12 w-14 rounded-lg bg-white object-contain p-1 shadow-sm"
+              className="h-10 w-11 sm:h-12 sm:w-14 shrink-0 rounded-lg bg-white object-contain p-1 shadow-sm"
             />
-            <span className="font-headline-lg text-headline-lg font-bold text-primary">
+            <span className="truncate font-headline-lg text-lg sm:text-2xl md:text-headline-lg font-bold text-primary">
               EKSU  Part Time
             </span>
           </div>
 
-          <div className="hidden items-center gap-xl md:flex">
+          <div className="hidden items-center gap-lg lg:gap-xl md:flex">
             <a className="font-body-md text-body-md text-on-surface-variant transition-colors hover:text-primary" href="#about">
               About
             </a>
@@ -92,23 +93,54 @@ export default function LandingPage() {
             </a>
           </div>
 
-          <div className="flex items-center gap-md">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-md">
             <Link to="/apply" className="hidden font-body-md text-body-md text-on-surface-variant transition-colors hover:text-primary md:block">
               Apply Now
             </Link>
             <Link
               to={isLoggedIn ? homeDestination : '/login'}
-              className="rounded-lg bg-primary-fixed px-md py-sm font-bold text-on-primary transition-all hover:brightness-110"
+              className="rounded-lg bg-primary-fixed px-3.5 py-2 sm:px-md sm:py-sm text-sm sm:text-base font-bold text-on-primary transition-all hover:brightness-110"
             >
               {isLoggedIn ? 'Dashboard' : 'Login'}
             </Link>
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen((open) => !open)}
+              className="rounded-lg p-2 text-on-surface hover:bg-surface-container md:hidden"
+            >
+              <span className="material-symbols-outlined">{mobileNavOpen ? 'close' : 'menu'}</span>
+            </button>
           </div>
         </nav>
+
+        {mobileNavOpen && (
+          <div className="border-t border-outline-variant/20 bg-surface px-margin-mobile py-4 md:hidden">
+            <div className="flex flex-col gap-3">
+              <a onClick={() => setMobileNavOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#about">
+                About
+              </a>
+              <a onClick={() => setMobileNavOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#courses">
+                Courses
+              </a>
+              <a onClick={() => setMobileNavOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#admissions">
+                Admissions
+              </a>
+              <a onClick={() => setMobileNavOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#contact">
+                Contact
+              </a>
+              <Link onClick={() => setMobileNavOpen(false)} to="/apply" className="rounded-lg px-3 py-2 text-sm font-semibold text-primary-fixed hover:bg-surface-container">
+                Apply Now
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       <main>
         {/* Hero Section */}
-        <section className="relative flex min-h-[820px] items-center justify-center overflow-hidden bg-surface">
+        <section className="relative flex min-h-[calc(100dvh-4rem)] sm:min-h-[700px] lg:min-h-[820px] py-12 sm:py-16 items-center justify-center overflow-hidden bg-surface">
           <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
             <iframe
               src="https://player.cloudinary.com/embed/?cloud_name=o68u6tlz&public_id=compressedPro_hjjfur&fluid=true&controls=false&autoplay=true&loop=true&muted=true"
@@ -121,9 +153,9 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-b from-[#07122a]/35 via-transparent to-[#07122a]" />
           </div>
 
-          <div className="relative z-10 max-w-4xl px-margin-desktop text-center">
+          <div className="relative z-10 w-full max-w-4xl px-margin-mobile md:px-margin-desktop text-center">
             <div
-              className="hero-marquee mb-xl"
+              className="hero-marquee mb-6 sm:mb-xl"
               role="img"
               aria-label="EKSU PART TIME PROGRAMME"
             >
@@ -140,36 +172,36 @@ export default function LandingPage() {
                 ))}
               </div>
             </div>
-            <div className="mb-md inline-flex items-center gap-xs rounded-full border border-outline-variant/20 bg-surface-container-highest px-sm py-1">
+            <div className="mb-4 sm:mb-md inline-flex max-w-full items-center gap-xs rounded-full border border-outline-variant/20 bg-surface-container-highest px-sm py-1">
               <span className="material-symbols-outlined text-sm text-primary-fixed">terminal</span>
-              <span className="font-label-md text-label-md uppercase tracking-widest text-primary-fixed">
+              <span className="font-label-md text-label-md uppercase tracking-widest text-primary-fixed truncate">
                 Research-Driven Innovation
               </span>
             </div>
-            <h1 className="mb-md font-headline-xl text-headline-xl text-primary md:text-[64px] md:leading-[72px]">
+            <h1 className="mb-4 sm:mb-md font-headline-xl text-3xl sm:text-headline-xl text-primary md:text-[64px] md:leading-[72px]">
               Deep Dive into Excellence
             </h1>
-            <p className="mx-auto mb-xl max-w-2xl font-body-md text-body-md leading-relaxed text-on-surface-variant text-lg">
+            <p className="mx-auto mb-8 sm:mb-xl max-w-2xl font-body-md text-base sm:text-lg leading-relaxed text-on-surface-variant">
               EKSU  Part Time is dedicated to technical mastery and intellectual immersion.
               Empowering the next generation of researchers with precision-driven academic frameworks.
             </p>
-            <div className="flex flex-col items-center justify-center gap-md md:flex-row">
+            <div className="flex flex-col items-stretch sm:items-center justify-center gap-3 sm:gap-md md:flex-row">
               <Link
                 to="/apply"
-                className="flex w-full items-center justify-center gap-sm rounded-lg bg-[#64ffda] px-xl py-md text-lg font-bold text-[#0a192f] transition-transform hover:scale-105 md:w-auto"
+                className="flex w-full items-center justify-center gap-sm rounded-lg bg-[#64ffda] px-6 sm:px-xl py-3.5 sm:py-md text-base sm:text-lg font-bold text-[#0a192f] transition-transform hover:scale-105 md:w-auto"
               >
                 Proceed to Application
                 <span className="material-symbols-outlined">arrow_forward</span>
               </Link>
               <Link
                 to="/registration"
-                className="w-full rounded-lg border border-[#64ffda] px-xl py-md text-lg font-bold text-[#64ffda] transition-all hover:bg-[#64ffda]/10 md:w-auto text-center"
+                className="w-full rounded-lg border border-[#64ffda] px-6 sm:px-xl py-3.5 sm:py-md text-base sm:text-lg font-bold text-[#64ffda] transition-all hover:bg-[#64ffda]/10 md:w-auto text-center"
               >
                 Register
               </Link>
               <Link
                 to="/payment"
-                className="rounded-lg border border-[#64ffda] px-10 py-3 text-lg font-bold text-[#64ffda] transition-all hover:bg-[#64ffda]/10"
+                className="w-full rounded-lg border border-[#64ffda] px-6 sm:px-10 py-3.5 sm:py-md text-base sm:text-lg font-bold text-[#64ffda] transition-all hover:bg-[#64ffda]/10 md:w-auto text-center"
               >
                 Pay Fees
               </Link>
@@ -178,13 +210,13 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== ABOUT THE SCHOOL ==================== */}
-        <section id="about" className="overflow-hidden bg-surface-container-low py-xl">
-          <div className="mx-auto max-w-7xl px-margin-desktop">
-            <div className="grid grid-cols-1 items-center gap-xl lg:grid-cols-2">
+        <section id="about" className="overflow-hidden bg-surface-container-low py-12 sm:py-xl">
+          <div className="mx-auto max-w-7xl px-margin-mobile md:px-margin-desktop">
+            <div className="grid grid-cols-1 items-center gap-8 sm:gap-xl lg:grid-cols-2">
               <div className="group relative reveal-on-scroll reveal-slide-left">
                 <div className="absolute -inset-2 rounded-2xl bg-primary-fixed/10 blur-xl transition-all group-hover:bg-primary-fixed/20"></div>
                 <img
-                  className="relative h-[480px] w-full rounded-2xl object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
+                  className="relative h-64 sm:h-80 lg:h-[480px] w-full rounded-2xl object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh-F-xSPXkrkvhJFsa7RxDGY37QRRC___BWM6a-f-6-svxkeXl0f_FrzUcBqQkHBMyOjwzFnVatsG6ACoyYDKMD_HWYtv0lwy_ZwFShRUy1Z1UidxWXIRBBJBmmYnIzFOZn-YiZfoLZTQcvZCwiHaO1pBHCZn4mWKFJTheje4s-W8oGjzYTP35Q4XoWacL-qeOpxbTnwYXtHzmWo20m0d6ZnL3SY6uyv7acSP8VIORXd5h0keL6x_ADdpbTCvLmqlHDLTguK8bP0jA"
                   alt="Futuristic university campus"
                 />
@@ -192,7 +224,7 @@ export default function LandingPage() {
 
               <div className="flex flex-col gap-md reveal-on-scroll reveal-slide-right">
                 <span className="font-label-md text-primary-fixed uppercase tracking-widest">About EKSU  Academy</span>
-                <h2 className="font-headline-lg text-headline-lg text-primary">
+                <h2 className="font-headline-lg text-2xl sm:text-headline-lg text-primary">
                   Where Technical Precision Meets Vast Potential
                 </h2>
                 <p className="font-body-md text-body-md leading-relaxed text-on-surface-variant">
@@ -205,15 +237,15 @@ export default function LandingPage() {
                   programs, live coaching, and cutting-edge resources.
                 </p>
  
-                <div className="mt-md grid grid-cols-2 gap-gutter">
+                <div className="mt-md grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-gutter">
                   {[
                     ['50+', 'Global Partners'],
                     ['15k+', 'Active Students'],
                     ['98%', 'Research Placement'],
                     ['12', 'Global Hubs'],
                   ].map(([value, label]) => (
-                    <div key={label} className="reveal-on-scroll reveal-bounce border-l-2 border-primary-fixed bg-surface-container/50 p-md" style={{ '--reveal-delay': `${(Number(value.replace(/\D/g, '')) % 4) * 90}ms` }}>
-                      <span className="mb-xs block font-headline-lg text-4xl text-primary">{value}</span>
+                    <div key={label} className="reveal-on-scroll reveal-bounce border-l-2 border-primary-fixed bg-surface-container/50 p-4 sm:p-md" style={{ '--reveal-delay': `${(Number(value.replace(/\D/g, '')) % 4) * 90}ms` }}>
+                      <span className="mb-xs block font-headline-lg text-3xl sm:text-4xl text-primary">{value}</span>
                       <span className="font-body-sm text-body-sm uppercase tracking-widest text-on-surface-variant">
                         {label}
                       </span>
@@ -226,7 +258,7 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== AVAILABLE COURSES ==================== */}
-        <section id="courses" className="mx-auto max-w-7xl px-margin-desktop py-xl">
+        <section id="courses" className="mx-auto max-w-7xl px-margin-mobile md:px-margin-desktop py-12 sm:py-xl">
           <div className="mb-xl text-center reveal-on-scroll reveal-slide-up">
             <span className="font-label-md text-primary-fixed uppercase tracking-widest">Our Programs</span>
             <h2 className="mt-2 font-headline-lg text-headline-lg text-primary">Available Courses</h2>
@@ -305,11 +337,11 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== ADMISSIONS & SESSION DATES ==================== */}
-        <section id="admissions" className="bg-surface-container-low py-xl">
-          <div className="mx-auto max-w-7xl px-margin-desktop">
-            <div className="mb-xl text-center reveal-on-scroll reveal-slide-up">
+        <section id="admissions" className="bg-surface-container-low py-12 sm:py-xl">
+          <div className="mx-auto max-w-7xl px-margin-mobile md:px-margin-desktop">
+            <div className="mb-8 sm:mb-xl text-center reveal-on-scroll reveal-slide-up">
               <span className="font-label-md text-primary-fixed uppercase tracking-widest">Admissions</span>
-              <h2 className="mt-2 font-headline-lg text-headline-lg text-primary">Session Dates & Application Windows</h2>
+              <h2 className="mt-2 font-headline-lg text-2xl sm:text-headline-lg text-primary">Session Dates & Application Windows</h2>
               <p className="mx-auto mt-3 max-w-2xl text-on-surface-variant">
                 Plan ahead. Below are the upcoming academic sessions and when admission forms become available.
               </p>
@@ -404,10 +436,10 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="mt-12 text-center">
+            <div className="mt-10 sm:mt-12 text-center">
               <Link
                 to="/apply"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#64ffda] px-xl py-md text-lg font-bold text-[#0a192f] transition-all hover:brightness-110"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#64ffda] px-6 sm:px-xl py-3.5 sm:py-md text-base sm:text-lg font-bold text-[#0a192f] transition-all hover:brightness-110"
               >
                 Start Your Application Now
                 <span className="material-symbols-outlined">arrow_forward</span>
@@ -420,8 +452,8 @@ export default function LandingPage() {
         </section>
 
         {/* Academic Bulletin (kept from original) */}
-        <section className="mx-auto max-w-7xl px-margin-desktop py-xl">
-          <div className="mb-xl flex flex-col items-end justify-between gap-md md:flex-row reveal-on-scroll reveal-slide-up">
+        <section className="mx-auto max-w-7xl px-margin-mobile md:px-margin-desktop py-12 sm:py-xl">
+          <div className="mb-8 sm:mb-xl flex flex-col items-start md:items-end justify-between gap-md md:flex-row reveal-on-scroll reveal-slide-up">
             <div className="max-w-2xl">
               <h2 className="mb-sm font-headline-lg text-headline-lg text-primary">Academic Bulletin</h2>
               <p className="font-body-md text-body-md text-on-surface-variant">
@@ -473,22 +505,22 @@ export default function LandingPage() {
         </section>
 
         {/* CTA Section */}
-        <section id="contact" className="px-margin-desktop py-xl">
-          <div className="glass-effect reveal-on-scroll reveal-slide-up relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-outline-variant/10 p-xl text-center">
-            <h2 className="mb-sm font-headline-lg text-headline-lg text-primary">Secure Your Future</h2>
-            <p className="mx-auto mb-xl max-w-xl font-body-md text-body-md text-on-surface-variant">
+        <section id="contact" className="px-margin-mobile md:px-margin-desktop py-12 sm:py-xl">
+          <div className="glass-effect reveal-on-scroll reveal-slide-up relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-outline-variant/10 p-6 sm:p-10 md:p-xl text-center">
+            <h2 className="mb-sm font-headline-lg text-2xl sm:text-headline-lg text-primary">Secure Your Future</h2>
+            <p className="mx-auto mb-8 sm:mb-xl max-w-xl font-body-md text-body-md text-on-surface-variant">
               Ready to join the next cohort? Complete your application or speak with an enrollment specialist.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-md">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-md">
               <Link
                 to="/resources"
-                className="rounded-lg bg-[#64ffda] px-xl py-md text-lg font-bold text-[#0a192f] transition-all hover:brightness-110"
+                className="w-full sm:w-auto text-center rounded-lg bg-[#64ffda] px-6 sm:px-xl py-3.5 sm:py-md text-base sm:text-lg font-bold text-[#0a192f] transition-all hover:brightness-110"
               >
                 Blogs & Resources
               </Link>
               <Link
                 to="/contact"
-                className="rounded-lg border border-[#64ffda] px-xl py-md text-lg font-bold text-[#64ffda] transition-all hover:bg-[#64ffda]/10"
+                className="w-full sm:w-auto text-center rounded-lg border border-[#64ffda] px-6 sm:px-xl py-3.5 sm:py-md text-base sm:text-lg font-bold text-[#64ffda] transition-all hover:bg-[#64ffda]/10"
               >
                 Contact Admissions
               </Link>
@@ -499,9 +531,9 @@ export default function LandingPage() {
 
       {/* Footer (kept mostly the same) */}
       <footer className="w-full border-t border-outline-variant/10 bg-surface-container-highest">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter px-margin-desktop py-xl md:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:gap-gutter px-margin-mobile md:px-margin-desktop py-10 sm:py-xl sm:grid-cols-2 md:grid-cols-4">
           <div className="md:col-span-1">
-            <span className="mb-md block font-headline-lg text-headline-lg font-semibold text-primary">
+            <span className="mb-md block font-headline-lg text-2xl sm:text-headline-lg font-semibold text-primary">
               EKSU  Part Time
             </span>
             <p className="mb-md font-body-sm text-body-sm leading-relaxed text-secondary opacity-80">
@@ -539,7 +571,7 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="border-t border-outline-variant/10 px-margin-desktop py-md text-center">
+        <div className="border-t border-outline-variant/10 px-margin-mobile md:px-margin-desktop py-md text-center">
           <p className="font-body-sm text-body-sm text-on-surface-variant">
             © 2026 EKSU  Part Time Research Powered by TMBIS. All rights reserved. For enquires (+234) 816-376-5059 
           </p>

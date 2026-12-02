@@ -141,8 +141,8 @@ export default function TimetableSection({
                       key={`${slot.id}-${slot.course_code}-${slot.start_time}`}
                       className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:bg-surface-container-low/60 transition-colors"
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="min-w-[118px] rounded-xl bg-primary/10 px-3 py-2 text-center shrink-0">
+                      <div className="flex flex-col xs:flex-row sm:flex-row sm:items-start gap-3 sm:gap-4 min-w-0">
+                        <div className="sm:min-w-[118px] rounded-xl bg-primary/10 px-3 py-2 text-center shrink-0 self-start">
                           <p className="text-xs font-bold text-primary">
                             {slot.start_time_label}
                           </p>
@@ -151,7 +151,7 @@ export default function TimetableSection({
                           </p>
                         </div>
 
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">
                               {slot.course_code}

@@ -272,23 +272,23 @@ export default function ExamView() {
   const currentQuestion = questions[currentIndex];
 
   return (
-    <div className="flex flex-col" style={{ height: 'calc(100vh - 4rem)' }}>
+    <div className="flex flex-col h-[calc(100dvh-4rem)] min-h-0">
       {/* Top bar */}
-      <div className="bg-surface border-b border-outline-variant flex items-center justify-between px-6 py-3 shrink-0">
-        <div className="flex items-center gap-4">
-          <Link to="/dashboard" className="flex items-center gap-2 text-primary p-2 rounded-xl hover:bg-surface-container">
+      <div className="bg-surface border-b border-outline-variant flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-2.5 sm:py-3 shrink-0">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+          <Link to="/dashboard" className="shrink-0 flex items-center gap-2 text-primary p-1.5 sm:p-2 rounded-xl hover:bg-surface-container">
             <span className="material-symbols-outlined">arrow_back</span>
           </Link>
-          <h1 className="font-headline-sm font-bold">{exam.title}</h1>
+          <h1 className="truncate font-headline-sm text-sm sm:text-base font-bold">{exam.title}</h1>
         </div>
 
-        <div className="flex items-center gap-6">
-          <span className="font-label-md text-on-surface-variant uppercase tracking-widest">
-            Question {currentIndex + 1} of {questions.length}
+        <div className="flex shrink-0 items-center gap-3 sm:gap-6">
+          <span className="font-label-md text-[11px] sm:text-xs text-on-surface-variant uppercase tracking-wider sm:tracking-widest">
+            Q{currentIndex + 1}/{questions.length}
           </span>
-          <div className="flex items-center gap-2 bg-surface-container-low px-5 py-2 rounded-xl border border-outline-variant">
-            <span className="material-symbols-outlined">timer</span>
-            <span className={`font-mono font-bold ${timeLeft < 300 ? 'text-error' : 'text-primary'}`}>
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-surface-container-low px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border border-outline-variant">
+            <span className="material-symbols-outlined text-lg sm:text-xl">timer</span>
+            <span className={`font-mono text-sm sm:text-base font-bold ${timeLeft < 300 ? 'text-error' : 'text-primary'}`}>
               {formatTime(timeLeft)}
             </span>
           </div>
@@ -296,7 +296,7 @@ export default function ExamView() {
       </div>
 
       {/* Question area */}
-      <div className="flex-1 overflow-auto p-6 md:p-10">
+      <div className="flex-1 overflow-auto p-4 sm:p-6 md:p-10">
         <div className="max-w-3xl mx-auto">
           {submitError && (
             <div className="mb-6 rounded-xl bg-error/10 border border-error/30 px-4 py-3 text-sm text-error">
@@ -304,31 +304,31 @@ export default function ExamView() {
             </div>
           )}
 
-          <div className="bg-surface border border-outline-variant rounded-2xl p-8 md:p-12">
+          <div className="bg-surface border border-outline-variant rounded-2xl p-5 sm:p-8 md:p-12">
             {lastSaved && (
               <p className="text-right text-xs text-on-surface-variant mb-4">
                 Last saved: {lastSaved.toLocaleTimeString()}
               </p>
             )}
 
-            <div className="flex gap-3 mb-8">
-              <span className="bg-surface-container-high px-4 py-1 rounded-full text-sm">
+            <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
+              <span className="bg-surface-container-high px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm">
                 {currentQuestion.question_type || currentQuestion.type}
               </span>
-              <span className="bg-surface-container-high px-4 py-1 rounded-full text-sm">
+              <span className="bg-surface-container-high px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm">
                 {currentQuestion.points} Points
               </span>
             </div>
 
-            <h2 className="text-2xl md:text-3xl font-semibold leading-tight mb-10">
+            <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold leading-snug mb-6 sm:mb-10">
               {currentQuestion.question_text || currentQuestion.question}
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {(currentQuestion.options || []).map((option, index) => (
                 <label
                   key={index}
-                  className={`block p-6 rounded-2xl border cursor-pointer transition-all hover:border-primary
+                  className={`block p-4 sm:p-6 rounded-2xl border cursor-pointer transition-all hover:border-primary
                     ${studentAnswers[currentQuestion.id] === index
                       ? 'border-primary bg-primary-container/10'
                       : 'border-outline-variant hover:bg-surface-container-low'}`}
@@ -339,10 +339,10 @@ export default function ExamView() {
                       name={`q${currentQuestion.id}`}
                       checked={studentAnswers[currentQuestion.id] === index}
                       onChange={() => selectAnswer(index)}
-                      className="mt-1 accent-primary"
+                      className="mt-1 shrink-0 accent-primary"
                       disabled={isSubmitting}
                     />
-                    <span className="ml-5 text-on-surface">{option}</span>
+                    <span className="ml-3 sm:ml-5 text-sm sm:text-base text-on-surface break-words">{option}</span>
                   </div>
                 </label>
               ))}
@@ -352,25 +352,25 @@ export default function ExamView() {
       </div>
 
       {/* Bottom nav */}
-      <div className="bg-surface border-t border-outline-variant p-6 shrink-0">
-        <div className="max-w-3xl mx-auto flex justify-between items-center">
+      <div className="bg-surface border-t border-outline-variant p-3 sm:p-6 shrink-0">
+        <div className="max-w-3xl mx-auto flex flex-wrap justify-between items-center gap-2 sm:gap-4">
           <button
             onClick={goToPrevious}
             disabled={currentIndex === 0 || isSubmitting}
-            className="flex items-center gap-3 px-8 py-4 rounded-2xl border border-primary text-primary disabled:opacity-40"
+            className="flex items-center justify-center gap-1.5 sm:gap-3 px-4 py-2.5 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl border border-primary text-primary text-sm sm:text-base disabled:opacity-40"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-outlined text-lg sm:text-xl">arrow_back</span>
             Previous
           </button>
 
-          <div className="flex gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 ml-auto">
             <button
               onClick={() => {
                 setUploadPromptOpen(true);
                 setShowSubmitModal(false);
               }}
               disabled={isSubmitting}
-              className="px-8 py-4 rounded-2xl border border-error text-error hover:bg-error/10 font-medium disabled:opacity-50"
+              className="px-4 py-2.5 sm:px-8 sm:py-4 rounded-xl sm:rounded-2xl border border-error text-error hover:bg-error/10 text-sm sm:text-base font-medium disabled:opacity-50"
             >
               {isSubmitting ? 'Submitting...' : 'Submit Exam'}
             </button>
@@ -378,10 +378,10 @@ export default function ExamView() {
             <button
               onClick={goToNext}
               disabled={currentIndex === questions.length - 1 || isSubmitting}
-              className="flex items-center gap-3 px-10 py-4 bg-primary text-on-primary rounded-2xl font-bold disabled:opacity-50"
+              className="flex items-center justify-center gap-1.5 sm:gap-3 px-4 py-2.5 sm:px-10 sm:py-4 bg-primary text-on-primary rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold disabled:opacity-50"
             >
               Save &amp; Next
-              <span className="material-symbols-outlined">arrow_forward</span>
+              <span className="material-symbols-outlined text-lg sm:text-xl">arrow_forward</span>
             </button>
           </div>
         </div>
@@ -389,8 +389,8 @@ export default function ExamView() {
 
       {/* Submit modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-6">
-          <div className="bg-surface rounded-3xl p-8 max-w-md w-full border border-outline-variant">
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 sm:p-6">
+          <div className="bg-surface rounded-3xl p-5 sm:p-8 max-w-md w-full max-h-[90dvh] overflow-y-auto border border-outline-variant">
             <h3 className="text-2xl font-bold mb-4">Submit Exam?</h3>
             <p className="text-on-surface-variant mb-8">
               You have answered {Object.keys(studentAnswers).length} out of {questions.length} questions.
@@ -419,8 +419,8 @@ export default function ExamView() {
       )}
 
       {uploadPromptOpen && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-6">
-          <div className="bg-surface rounded-3xl p-8 max-w-xl w-full border border-outline-variant">
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 sm:p-6">
+          <div className="bg-surface rounded-3xl p-5 sm:p-8 max-w-xl w-full max-h-[90dvh] overflow-y-auto border border-outline-variant">
             <h3 className="text-2xl font-bold mb-4">Any rough work on paper?</h3>
             <p className="text-on-surface-variant mb-6">
               If you used handwritten workings, you can upload a photo or scan before submitting your exam.

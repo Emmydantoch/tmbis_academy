@@ -185,19 +185,19 @@ export default function AdminUsers({
       // showSearch
       // searchPlaceholder="Search users, roles, or email..."
       headerActions={
-        <div className="relative hidden sm:block">
+        <div className="relative hidden lg:block">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search users..."
-            className="w-72 rounded-full border border-outline-variant bg-surface-container-lowest py-2 pl-10 pr-4 focus:border-primary focus:outline-none"
+            className="w-56 xl:w-72 rounded-full border border-outline-variant bg-surface-container-lowest py-2 pl-10 pr-4 focus:border-primary focus:outline-none"
           />
         </div>
       }
     >
-      <div className="p-6 md:p-10 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
         {pendingOldStudentRegistrationsOnly && (
           <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm text-on-surface-variant">
             {pendingOldStudentCount} old student registration(s) are awaiting
@@ -222,7 +222,18 @@ export default function AdminUsers({
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-10">
+        <div className="relative mb-6 lg:hidden">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search users..."
+            className="w-full rounded-full border border-outline-variant bg-surface-container-lowest py-2.5 pl-10 pr-4 text-sm focus:border-primary focus:outline-none"
+          />
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 mb-8 sm:mb-10">
           <MiniStat label="Total Users" value={loading ? '…' : formatNumber(summary.total_users)} />
           <MiniStat label="Active Students" value={loading ? '…' : formatNumber(summary.active_students)} />
           <MiniStat label="Lecturers" value={loading ? '…' : formatNumber(summary.lecturers)} />
@@ -372,7 +383,7 @@ export default function AdminUsers({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200"
         >
-          <div className="w-full max-w-lg rounded-3xl bg-surface-container-high border border-outline-variant p-6 shadow-2xl text-on-surface">
+          <div className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-surface-container-high border border-outline-variant p-5 sm:p-6 shadow-2xl text-on-surface">
             <div className="flex items-center justify-between pb-4 border-b border-outline-variant">
               <div>
                 <h3 className="text-lg font-bold text-on-surface">Edit User Details</h3>
@@ -408,7 +419,7 @@ export default function AdminUsers({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
                     Matric No
@@ -435,7 +446,7 @@ export default function AdminUsers({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">
                     Department

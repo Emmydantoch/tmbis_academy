@@ -24,6 +24,7 @@ export default function AdmissionForm() {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     // Auto-redirect to home after 4 seconds when application is submitted
     useEffect(() => {
@@ -63,8 +64,8 @@ export default function AdmissionForm() {
 
     if (submitted) {
     return (
-        <div className="min-h-screen bg-background text-on-surface flex items-center justify-center p-6">
-        <div className="bg-surface-container max-w-lg w-full rounded-3xl p-12 text-center border border-outline-variant">
+        <div className="min-h-screen bg-background text-on-surface flex items-center justify-center p-4 sm:p-6">
+        <div className="bg-surface-container max-w-lg w-full rounded-3xl p-6 sm:p-10 md:p-12 text-center border border-outline-variant">
             <div className="w-24 h-24 mx-auto mb-8 rounded-full bg-primary/10 flex items-center justify-center">
             <span className="material-symbols-outlined text-6xl text-primary">check_circle</span>
             </div>
@@ -88,19 +89,26 @@ export default function AdmissionForm() {
 
     return (
     <div className="min-h-screen bg-background text-on-surface flex">
+        {mobileMenuOpen && (
+            <div
+                className="fixed inset-0 z-30 bg-black/50 md:hidden"
+                onClick={() => setMobileMenuOpen(false)}
+            />
+        )}
+
         {/* Sidebar */}
-        <nav className="hidden md:flex w-64 flex-col h-screen bg-surface-container-low border-r border-outline-variant fixed left-0 top-0 z-20 p-4">
+        <nav className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 flex w-64 max-w-[85vw] flex-col h-dvh bg-surface-container-low border-r border-outline-variant fixed left-0 top-0 z-40 md:z-20 p-4 transition-transform duration-300`}>
         <div className="mb-8 px-2">
             <h1 className="font-headline-lg font-bold text-primary">EKSU Portal</h1>
             <p className="text-on-surface-variant text-sm">Student Portal</p>
         </div>
 
-        <div className="flex-1 space-y-1">
-            <Link to="/" className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all">
-            <span className="material-symbols-outlined">Home</span>
+        <div className="flex-1 space-y-1 overflow-y-auto">
+            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all">
+            <span className="material-symbols-outlined">home</span>
             <span>Home</span>
             </Link>
-            <Link to="/contact" className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all">
+            <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-surface-container text-on-surface-variant transition-all">
             <span className="material-symbols-outlined">contact_support</span>
             <span>Contact Us</span>
             </Link>
@@ -109,28 +117,33 @@ export default function AdmissionForm() {
 
 
         {/* Main Content */}
-        <div className="flex-1 md:ml-64">
-        <header className="h-16 bg-surface border-b border-outline-variant flex items-center px-6 sticky top-0 z-10">
-            <div className="flex-1 flex items-center gap-4">
-            <button className="md:hidden p-2 rounded-full hover:bg-surface-container">
+        <div className="flex-1 min-w-0 md:ml-64">
+        <header className="h-16 bg-surface border-b border-outline-variant flex items-center px-4 sm:px-6 sticky top-0 z-10">
+            <div className="flex-1 min-w-0 flex items-center gap-3 sm:gap-4">
+            <button
+                type="button"
+                aria-label="Open navigation menu"
+                onClick={() => setMobileMenuOpen(true)}
+                className="md:hidden shrink-0 p-2 rounded-full hover:bg-surface-container"
+            >
                 <span className="material-symbols-outlined">menu</span>
             </button>
-            <h1 className="font-headline-md font-bold text-primary">Admission Application</h1>
+            <h1 className="truncate font-headline-md text-base sm:text-xl font-bold text-primary">Admission Application</h1>
             </div>
         </header>
 
-        <div className="p-6 md:p-10 max-w-4xl mx-auto">
+        <div className="p-4 sm:p-6 md:p-10 max-w-4xl mx-auto">
             {/* Header */}
-            <div className="mb-10">
-            <h2 className="text-3xl font-bold text-primary mb-3">Apply for Admission</h2>
-            <p className="text-on-surface-variant text-lg">
+            <div className="mb-8 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-primary mb-2 sm:mb-3">Apply for Admission</h2>
+            <p className="text-on-surface-variant text-base sm:text-lg">
                 Complete the form below to begin your journey at EKSU. All fields marked with * are required.
             </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-10">
+            <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-10">
             {/* Personal Information */}
-            <section className="bg-surface-container p-8 rounded-3xl border border-outline-variant">
+            <section className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant">
                 <h3 className="text-xl font-bold text-primary mb-6 flex items-center gap-3">
                 <span className="material-symbols-outlined">person</span>
                 Personal Information
@@ -220,7 +233,7 @@ export default function AdmissionForm() {
             </section>
 
             {/* Academic Information */}
-            <section className="bg-surface-container p-8 rounded-3xl border border-outline-variant">
+            <section className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant">
                 <h3 className="text-xl font-bold text-primary mb-6 flex items-center gap-3">
                 <span className="material-symbols-outlined">school</span>
                 Academic Information
@@ -294,7 +307,7 @@ export default function AdmissionForm() {
             </section>
 
             {/* Motivation */}
-            <section className="bg-surface-container p-8 rounded-3xl border border-outline-variant">
+            <section className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant">
                 <h3 className="text-xl font-bold text-primary mb-6 flex items-center gap-3">
                 <span className="material-symbols-outlined">edit_note</span>
                 Motivation Statement

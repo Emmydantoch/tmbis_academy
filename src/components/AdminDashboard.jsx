@@ -130,10 +130,10 @@ export default function AdminDashboard() {
         </div>
 
         {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
           {/* Revenue Trend Chart Placeholder */}
-          <div className="lg:col-span-2 bg-surface-container p-8 rounded-3xl border border-outline-variant">
-            <div className="flex justify-between items-center mb-8">
+          <div className="lg:col-span-2 bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6 sm:mb-8">
               <h3 className="font-headline-lg text-primary">Revenue Trends</h3>
               <select
                 value={timeRange}
@@ -164,8 +164,8 @@ export default function AdminDashboard() {
           </div>
 
           {/* Recent Activity */}
-          <div className="bg-surface-container p-8 rounded-3xl border border-outline-variant flex flex-col">
-            <h3 className="font-headline-lg text-primary mb-8">Recent Activity</h3>
+          <div className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant flex flex-col">
+            <h3 className="font-headline-lg text-primary mb-6 sm:mb-8">Recent Activity</h3>
             <div className="space-y-8 flex-1 overflow-y-auto">
               {loading && stats.recent_activity.length === 0 ? (
                 <p className="text-sm text-on-surface-variant">
@@ -191,10 +191,10 @@ export default function AdminDashboard() {
         </div>
 
         {/* Quick Actions & System Status */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-surface-container p-8 rounded-3xl border border-outline-variant">
-            <h3 className="font-headline-lg text-primary mb-8">Quick Actions</h3>
-            <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant">
+            <h3 className="font-headline-lg text-primary mb-6 sm:mb-8">Quick Actions</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <QuickAction icon="manage_accounts" label="Manage Users" onClick={() => navigate('/admin/users')} />
               <QuickAction icon="settings_applications" label="System Settings" onClick={() => navigate('/admin/settings')} />
               <QuickAction icon="analytics" label="Financial Report" onClick={() => navigate('/admin/reports')} />
@@ -210,8 +210,8 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="bg-surface-container p-8 rounded-3xl border border-outline-variant">
-            <h3 className="font-headline-lg text-primary mb-8">System Status</h3>
+          <div className="bg-surface-container p-5 sm:p-8 rounded-3xl border border-outline-variant">
+            <h3 className="font-headline-lg text-primary mb-6 sm:mb-8">System Status</h3>
             <div className="space-y-6">
               {stats.system_status.map((item) => (
                 <StatusItem

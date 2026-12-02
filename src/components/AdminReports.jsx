@@ -48,14 +48,14 @@ export default function AdminReports() {
       showSearch
       searchPlaceholder="Search reports..."
     >
-      <div className="p-6 md:p-10 max-w-7xl mx-auto">
+      <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
         {error && (
           <div className="mb-6 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
             {error}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6 mb-8 sm:mb-10">
           <MiniStat label="Revenue" value={loading ? '…' : formatCurrency(summary.total_revenue)} />
           <MiniStat label="Applications" value={loading ? '…' : formatNumber(summary.total_applications)} />
           <MiniStat label="Accepted" value={loading ? '…' : formatNumber(summary.accepted)} />
@@ -63,12 +63,12 @@ export default function AdminReports() {
           <MiniStat label="Students" value={loading ? '…' : formatNumber(summary.active_students)} />
         </div>
 
-        <div className="bg-surface-container rounded-3xl border border-outline-variant p-8">
-          <h3 className="font-headline-lg text-primary mb-8">Applications by Program</h3>
+        <div className="bg-surface-container rounded-3xl border border-outline-variant p-5 sm:p-8">
+          <h3 className="font-headline-lg text-primary mb-6 sm:mb-8">Applications by Program</h3>
           <div className="space-y-5">
             {byProgram.map((item) => (
               <div key={item.program}>
-                <div className="mb-2 flex items-center justify-between text-sm">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span className="text-on-surface-variant">{item.program}</span>
                   <span className="font-medium text-on-surface">{item.count}</span>
                 </div>

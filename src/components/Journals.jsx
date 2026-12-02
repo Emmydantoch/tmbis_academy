@@ -39,10 +39,10 @@ export default function Journals() {
   };
 
   return (
-    <div className="p-6 md:p-10 max-w-7xl mx-auto">
-      <div className="bg-surface-container rounded-3xl p-10 mb-10 border border-outline-variant">
-        <h2 className="text-4xl font-bold text-primary mb-3">Open Access Journals</h2>
-        <p className="text-on-surface-variant text-lg max-w-2xl">
+    <div className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto">
+      <div className="bg-surface-container rounded-3xl p-6 sm:p-10 mb-8 sm:mb-10 border border-outline-variant">
+        <h2 className="text-2xl sm:text-4xl font-bold text-primary mb-2 sm:mb-3">Open Access Journals</h2>
+        <p className="text-on-surface-variant text-base sm:text-lg max-w-2xl">
           Search free, legal open-access research papers. Results come from OpenAlex and only include open materials.
         </p>
       </div>

@@ -30,8 +30,8 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-on-surface flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md bg-surface-container-low rounded-2xl border border-outline-variant/30 p-8 md:p-10 shadow-xl">
+    <div className="min-h-screen bg-background text-on-surface flex items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+      <div className="w-full max-w-md bg-surface-container-low rounded-2xl border border-outline-variant/30 p-6 sm:p-8 md:p-10 shadow-xl">
         <div className="mb-8 text-center">
           <div className="mb-4 mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20">
             <span className="material-symbols-outlined text-4xl text-primary">lock_reset</span>

@@ -164,7 +164,7 @@ export default function DashboardLayout() {
       <nav
         className={`${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-        } md:translate-x-0 fixed left-0 top-0 z-40 md:z-20 flex flex-col h-screen w-64 bg-surface-container-low border-r border-outline-variant p-4 transition-transform duration-300`}
+        } md:translate-x-0 fixed left-0 top-0 z-40 md:z-20 flex flex-col h-dvh w-64 max-w-[85vw] bg-surface-container-low border-r border-outline-variant p-4 transition-transform duration-300`}
       >
         {/* User Profile Section */}
         <div className="mb-8 mt-6 flex flex-col items-center text-center">
@@ -253,30 +253,32 @@ export default function DashboardLayout() {
       </nav>
 
       {/* Main Content Area */}
-      <div className="flex-1 md:ml-64">
+      <div className="flex-1 min-w-0 md:ml-64">
         {/* Top Header */}
-        <header className="h-16 bg-surface-container-low border-b border-outline-variant sticky top-0 z-10 flex items-center px-6">
-          <div className="flex-1 flex items-center gap-4">
+        <header className="h-16 bg-surface-container-low border-b border-outline-variant sticky top-0 z-10 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
+          <div className="flex-1 min-w-0 flex items-center gap-2 sm:gap-4">
             <button
-              className="md:hidden p-2 rounded-full hover:bg-surface-container"
+              type="button"
+              aria-label="Toggle navigation menu"
+              className="md:hidden shrink-0 p-2 rounded-full hover:bg-surface-container"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <span className="material-symbols-outlined">menu</span>
             </button>
-            <h1 className="font-headline-md text-headline-md font-bold text-primary">
+            <h1 className="truncate font-headline-md text-base sm:text-xl md:text-headline-md font-bold text-primary">
               EKSU  Part Time Dashboard
             </h1>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="relative hidden sm:block">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <div className="relative hidden md:block">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">
                 search
               </span>
               <input
                 type="text"
                 placeholder="Search courses..."
-                className="pl-10 pr-4 py-2 w-72 bg-surface-container-lowest border border-outline-variant rounded-full focus:outline-none focus:border-primary"
+                className="pl-10 pr-4 py-2 w-48 lg:w-72 bg-surface-container-lowest border border-outline-variant rounded-full focus:outline-none focus:border-primary"
               />
             </div>
 

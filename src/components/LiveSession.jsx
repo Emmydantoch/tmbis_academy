@@ -273,7 +273,7 @@ export default function LiveSessions() {
             {courseDetails ? 'Schedule Live Session for Course' : 'Schedule a live session'}
           </h3>
           {courseDetails && (
-            <div className="mt-2 rounded-xl bg-primary/10 border border-primary/30 px-4 py-3 flex items-center justify-between">
+            <div className="mt-2 rounded-xl bg-primary/10 border border-primary/30 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-primary">
                   {courseDetails.courseCode} · {courseDetails.courseName}
@@ -537,7 +537,7 @@ export default function LiveSessions() {
                     href={session.meeting_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-2xl font-bold transition-all"
+                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 sm:px-8 sm:py-4 rounded-2xl text-sm sm:text-base font-bold transition-all"
                   >
                     <span className="material-symbols-outlined">videocam</span>
                     Join Live Now
@@ -545,7 +545,7 @@ export default function LiveSessions() {
                 ) : session.status === 'upcoming' ? (
                   <button
                     disabled
-                    className="inline-flex items-center gap-2 bg-surface-container-high text-on-surface-variant px-8 py-4 rounded-2xl font-bold cursor-not-allowed"
+                    className="inline-flex items-center gap-2 bg-surface-container-high text-on-surface-variant px-5 py-3 sm:px-8 sm:py-4 rounded-2xl text-sm sm:text-base font-bold cursor-not-allowed"
                   >
                     <span className="material-symbols-outlined">schedule</span>
                     Not Started Yet
@@ -553,7 +553,7 @@ export default function LiveSessions() {
                 ) : (
                   <button
                     disabled
-                    className="inline-flex items-center gap-2 bg-surface-container-high text-on-surface-variant px-8 py-4 rounded-2xl font-bold cursor-not-allowed"
+                    className="inline-flex items-center gap-2 bg-surface-container-high text-on-surface-variant px-5 py-3 sm:px-8 sm:py-4 rounded-2xl text-sm sm:text-base font-bold cursor-not-allowed"
                   >
                     <span className="material-symbols-outlined">event_available</span>
                     Session Ended
