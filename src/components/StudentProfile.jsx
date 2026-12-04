@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
-import { STUDY_CENTERS } from '../constants/studyCenters';
 
 const editableFields = [
   'contact_address',
@@ -9,11 +8,6 @@ const editableFields = [
   'gender',
   'guarantor',
   'guarantor_number',
-  'department',
-  'mode_of_entry',
-  'year_of_entry',
-  'level',
-  'study_center',
 ];
 
 const inputClassName = 'w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
@@ -32,6 +26,28 @@ function ProfileField({ label, htmlFor, children, className = '' }) {
       </label>
       {children}
     </div>
+  );
+}
+
+function ReadOnlyProfileField({ label, htmlFor, value }) {
+  return (
+    <ProfileField label={`${label} (not editable)`} htmlFor={htmlFor}>
+      <div className="relative">
+        <input
+          id={htmlFor}
+          value={value || ''}
+          readOnly
+          disabled
+          className={`${inputClassName} cursor-not-allowed bg-surface-container-low text-on-surface-variant/90 opacity-80 pl-4 pr-10`}
+        />
+        <span className="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-on-surface-variant">
+          lock
+        </span>
+      </div>
+      <p className="mt-1.5 text-xs text-on-surface-variant">
+        Contact the administrator if this information needs to be corrected.
+      </p>
+    </ProfileField>
   );
 }
 
@@ -111,7 +127,7 @@ export default function StudentProfile() {
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-on-surface">Personal and study details</h2>
             <p className="mt-2 text-sm text-on-surface-variant">
-              Update your contact and study information. Official name, email, and matric number are protected and can only be updated by an administrator.
+              Update your contact information. Your official name, email, matric number, and study details are protected and can only be updated by an administrator.
             </p>
           </div>
 
@@ -221,53 +237,19 @@ export default function StudentProfile() {
               <ProfileField label="Contact of guardian" htmlFor="profile-guardian-phone">
                 <input id="profile-guardian-phone" name="guarantor_number" type="tel" value={form.guarantor_number} onChange={updateField} className={inputClassName} />
               </ProfileField>
-              <ProfileField label="Course of study" htmlFor="profile-course">
-                <input id="profile-course" name="department" value={form.department} onChange={updateField} className={inputClassName} />
-              </ProfileField>
-              <ProfileField label="Programme type" htmlFor="profile-entry-mode">
-                <select id="profile-entry-mode" name="mode_of_entry" value={form.mode_of_entry} onChange={updateField} className={inputClassName}>
-                  <option value="">Select mode of entry</option>
-                  <option value="utme">UTME — 5 years</option>
-                  <option value="direct_entry">Direct Entry — 4 years</option>
-                  <option value="top_up">Top Up — 2 years</option>
-                </select>
-              </ProfileField>
-              <ProfileField label="Year of entry" htmlFor="profile-entry-year">
-                <input
-                  id="profile-entry-year"
-                  name="year_of_entry"
-                  value={form.year_of_entry}
-                  onChange={updateField}
-                  placeholder="2026 or 2026/2027"
-                  pattern="\d{4}(/\d{4})?"
-                  title="Enter a year such as 2026 or an academic year such as 2026/2027"
-                  className={inputClassName}
-                />
-              </ProfileField>
-              <ProfileField label="Current level" htmlFor="profile-level">
-                <input id="profile-level" name="level" value={form.level} onChange={updateField} className={inputClassName} />
-              </ProfileField>
-              <ProfileField label="Study centre" htmlFor="profile-study-center">
-                <select
-                  id="profile-study-center"
-                  name="study_center"
-                  value={form.study_center}
-                  onChange={updateField}
-                  className={inputClassName}
-                >
-                  <option value="">Select study centre</option>
-                  {form.study_center && !STUDY_CENTERS.includes(form.study_center) && (
-                    <option value={form.study_center}>
-                      {form.study_center} (existing value)
-                    </option>
-                  )}
-                  {STUDY_CENTERS.map((center) => (
-                    <option key={center} value={center}>
-                      {center}
-                    </option>
-                  ))}
-                </select>
-              </ProfileField>
+              <ReadOnlyProfileField label="Course of study" htmlFor="profile-course" value={profile.department} />
+              <ReadOnlyProfileField
+                label="Programme type"
+                htmlFor="profile-entry-mode"
+                value={{
+                  utme: 'UTME — 5 years',
+                  direct_entry: 'Direct Entry — 4 years',
+                  top_up: 'Top Up — 2 years',
+                }[profile.mode_of_entry] || profile.mode_of_entry}
+              />
+              <ReadOnlyProfileField label="Year of entry" htmlFor="profile-entry-year" value={profile.year_of_entry} />
+              <ReadOnlyProfileField label="Current level" htmlFor="profile-level" value={profile.level} />
+              <ReadOnlyProfileField label="Study centre" htmlFor="profile-study-center" value={profile.study_center} />
               <ProfileField label="Matric number (not editable)" htmlFor="profile-matric">
                 <input id="profile-matric" value={profile.matric_no || ''} readOnly className={`${inputClassName} cursor-not-allowed opacity-70`} />
               </ProfileField>

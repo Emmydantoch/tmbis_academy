@@ -56,6 +56,8 @@ export default function Journals() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            required
+            maxLength={200}
             placeholder="e.g. design thinking, machine learning, education..."
             className="w-full bg-surface-container-lowest border border-outline-variant rounded-full pl-12 pr-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none"
           />

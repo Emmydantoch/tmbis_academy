@@ -11,7 +11,7 @@ export const DEPARTMENTS = [
   'Political Science',
   'Psychology',
   'Sociology',
-  'Tourism',
+  'Tourism and Hospitality Management',
   'Computer Science',
   'SLT Biotech',
   'SLT Biochem',

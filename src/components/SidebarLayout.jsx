@@ -65,12 +65,12 @@ export default function SidebarLayout({
         </div>
 
         <div className="flex-1 space-y-1 overflow-y-auto">
-            {navItems.map((item) => {
+            {navItems.filter((item) => item.to).map((item) => {
             const isActive = item.active || (item.to && location.pathname === item.to);
             return (
                 <Link
                 key={item.label}
-                to={item.to || '#'}
+                to={item.to}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 rounded-2xl px-4 py-3 transition-all ${
                     isActive
@@ -86,10 +86,10 @@ export default function SidebarLayout({
         </div>
 
         <div className="mt-auto space-y-1 border-t border-outline-variant pt-6">
-            {footerItems.map((item) => (
+            {footerItems.filter((item) => item.to).map((item) => (
                 <Link
                 key={item.label}
-                to={item.to || '#'}
+                to={item.to}
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-3 rounded-2xl px-4 py-3 text-on-surface-variant transition-all hover:bg-surface-container hover:text-on-surface"
                 >

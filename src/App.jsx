@@ -35,6 +35,7 @@ import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/ResetPassword';
 import SessionTimeoutManager from './components/SessionTimeoutManager';
 import ExamsPortal from './components/ExamsPortal';
+import LegalPolicy from './components/LegalPolicy';
 
 function App() {
   return (
@@ -77,6 +78,10 @@ function App() {
         </Route>
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/privacy-policy" element={<LegalPolicy policyKey="privacy" />} />
+        <Route path="/terms-of-service" element={<LegalPolicy policyKey="terms" />} />
+        <Route path="/refund-policy" element={<LegalPolicy policyKey="refunds" />} />
+        <Route path="/cookie-policy" element={<LegalPolicy policyKey="cookies" />} />
 
         {/* Admin Routes */}
         <Route path="/admin/dashboard" element={<ProtectedAdminRoute><AdminDashboard /></ProtectedAdminRoute>} />

@@ -546,17 +546,17 @@ export default function LandingPage() {
             <ul className="flex flex-col gap-sm">
               <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#courses">Programs</a></li>
               <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#admissions">Admissions</a></li>
-              <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#">Library</a></li>
-              <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#">Scholarships</a></li>
+              <li><Link className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" to="/resources">Resources</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="mb-md font-label-md text-primary">COMPLIANCE</h4>
             <ul className="flex flex-col gap-sm">
-              <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#">Privacy Policy</a></li>
-              <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#">Terms of Service</a></li>
-              <li><a className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" href="#">Accessibility</a></li>
+              <li><Link className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" to="/terms-of-service">Terms of Service</Link></li>
+              <li><Link className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" to="/refund-policy">Refund Policy</Link></li>
+              <li><Link className="font-body-sm text-body-sm text-on-surface-variant opacity-80 hover:text-primary" to="/cookie-policy">Cookie Policy</Link></li>
             </ul>
           </div>
 

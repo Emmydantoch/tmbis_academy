@@ -524,9 +524,6 @@ function CourseRepository({
               ACC102 | Financial Accounting I | 3 | 100 | Accounting<br/>
               ACC201 | Cost Accounting | 3 | 200 | Accounting
             </div>
-            <p className="mt-2 text-primary underline cursor-pointer" onClick={() => window.open('https://docs.google.com/spreadsheets/d/1example', '_blank')}>
-              Download sample template →
-            </p>
           </div>
         </div>
 

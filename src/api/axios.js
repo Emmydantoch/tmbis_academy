@@ -1,9 +1,11 @@
 import axios from 'axios';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://tmbisacademyback-production.up.railway.app/api/';
+const REQUEST_TIMEOUT_MS = 10000;
 
 const api = axios.create({
   baseURL: BASE_URL,
+  timeout: REQUEST_TIMEOUT_MS,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -40,7 +42,7 @@ api.interceptors.response.use(
     const originalRequest = error.config;
 
     // Only attempt refresh on 401, and only once per request
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       const refreshToken = localStorage.getItem('refresh_token');
 
       // No refresh token stored → force logout immediately
@@ -72,6 +74,8 @@ api.interceptors.response.use(
         // to avoid an infinite interceptor loop)
         const res = await axios.post(`${BASE_URL}auth/token/refresh/`, {
           refresh: refreshToken,
+        }, {
+          timeout: REQUEST_TIMEOUT_MS,
         });
 
         const newAccess = res.data.access;

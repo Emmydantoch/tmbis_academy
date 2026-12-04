@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/axios';
+import { DEPARTMENTS } from '../constants/departments';
 
 export default function Library() {
   const [activeFilter, setActiveFilter] = useState("All Materials");
@@ -30,13 +31,7 @@ export default function Library() {
   const [targetDepartment, setTargetDepartment] = useState('');
   const [targetLevel, setTargetLevel] = useState('');
   const [targetSemester, setTargetSemester] = useState('');
-  const [departments] = useState([
-    'Accounting', 'Business Administration', 'Entrepreneurship', 'Finance',
-    'Industrial Relations and Personal Management', 'Marketing', 'Mass Communication',
-    'Economics', 'Geography and Planning', 'Political Science', 'Psychology',
-    'Sociology', 'Tourism', 'Computer Science', 'SLT Biotech', 'SLT Biochem',
-    'SLT Chem', 'Statistics', 'History & International Studies', 'English and Literary Studies'
-  ]);
+  const [departments] = useState(DEPARTMENTS);
 
   const filters = ["All Materials", "Textbooks", "Lecture Notes", "Research Papers", "Case Studies", "Video Lectures"];
 
@@ -347,15 +342,21 @@ export default function Library() {
                   <span>{deletingId === resource.id ? 'Deleting...' : 'Delete'}</span>
                 </button>
               ) : null}
-              <a
-                href={resource.file_url || '#'}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-2xl hover:brightness-110 transition-all font-semibold"
-              >
-                <span className="material-symbols-outlined">download</span>
-                Download
-              </a>
+              {resource.file_url ? (
+                <a
+                  href={resource.file_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-2xl hover:brightness-110 transition-all font-semibold"
+                >
+                  <span className="material-symbols-outlined">download</span>
+                  Download
+                </a>
+              ) : (
+                <span className="text-sm text-on-surface-variant" role="status">
+                  File unavailable
+                </span>
+              )}
             </div>
           </div>
         ))}

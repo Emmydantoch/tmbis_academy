@@ -341,9 +341,9 @@ export default function AdmissionForm() {
                 />
                 <label className="text-sm text-on-surface-variant">
                 I confirm that the information provided is accurate and I agree to the 
-                <a href="#" className="text-primary hover:underline mx-1">Terms of Service</a> 
+                <Link to="/terms-of-service" className="text-primary hover:underline mx-1">Terms of Service</Link>
                 and 
-                <a href="#" className="text-primary hover:underline mx-1">Privacy Policy</a> of EKSU Part-time.
+                <Link to="/privacy-policy" className="text-primary hover:underline mx-1">Privacy Policy</Link> of EKSU Part-time.
                 </label>
             </div>
 

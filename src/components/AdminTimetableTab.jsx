@@ -349,6 +349,7 @@ export default function AdminTimetableTab({
               <input
                 type="date"
                 value={semesterForm.end_date}
+                min={semesterForm.start_date || undefined}
                 onChange={(e) =>
                   setSemesterForm((p) => ({ ...p, end_date: e.target.value }))
                 }
