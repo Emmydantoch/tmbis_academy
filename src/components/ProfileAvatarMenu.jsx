@@ -19,11 +19,14 @@ export default function ProfileAvatarMenu({
   const fileInputRef = useRef(null);
 
   const fullName = [profile?.first_name, profile?.last_name].filter(Boolean).join(' ').trim();
+  const accountEmail = profile?.email?.toLowerCase().endsWith('@students.tmbis.invalid')
+    ? ''
+    : profile?.email;
   const userName =
     profile?.full_name ||
     fullName ||
     profile?.username ||
-    profile?.email?.split('@')[0] ||
+    accountEmail?.split('@')[0] ||
     'User';
   const initials = userName
     .split(/\s+/)
@@ -172,8 +175,8 @@ export default function ProfileAvatarMenu({
         >
           <div className="border-b border-outline-variant px-4 py-3">
             <p className="truncate text-sm font-semibold text-on-surface">{userName}</p>
-            {profile?.email && (
-              <p className="truncate text-xs text-on-surface-variant">{profile.email}</p>
+            {accountEmail && (
+              <p className="truncate text-xs text-on-surface-variant">{accountEmail}</p>
             )}
             <p className="mt-1 text-xs text-on-surface-variant">{roleLabel}</p>
             {[

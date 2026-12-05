@@ -18,7 +18,10 @@ export default function DashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const fullName = [profile?.first_name, profile?.last_name].filter(Boolean).join(' ').trim();
-  const userName = profile?.full_name || fullName || profile?.email?.split('@')[0] || 'Student';
+  const accountEmail = profile?.email?.toLowerCase().endsWith('@students.tmbis.invalid')
+    ? ''
+    : profile?.email;
+  const userName = profile?.full_name || fullName || accountEmail?.split('@')[0] || 'Student';
   const studentDetails = [profile?.department, profile?.level].filter(Boolean).join(' · ');
   const avatarUrl = profile?.avatar || profile?.profile_picture || profile?.avatar_url || null;
   const isAdmin =

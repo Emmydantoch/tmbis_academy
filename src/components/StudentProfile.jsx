@@ -10,11 +10,17 @@ const editableFields = [
   'guarantor_number',
 ];
 
+const isPlaceholderEmail = (email) =>
+  email?.toLowerCase().endsWith('@students.tmbis.invalid');
+
 const inputClassName = 'w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20';
 
 function getProfileForm(profile) {
   return Object.fromEntries(
-    editableFields.map((field) => [field, profile[field] || ''])
+    [
+      ...editableFields.map((field) => [field, profile[field] || '']),
+      ...(isPlaceholderEmail(profile.email) ? [['email', '']] : []),
+    ]
   );
 }
 
@@ -104,7 +110,9 @@ export default function StudentProfile() {
     setError('');
     setSuccess('');
     try {
-      const { data } = await api.patch('auth/profile/', form);
+      const updates = { ...form };
+      if (!updates.email?.trim()) delete updates.email;
+      const { data } = await api.patch('auth/profile/', updates);
       setProfile(data);
       setForm(getProfileForm(data));
       localStorage.setItem('user', JSON.stringify({
@@ -127,7 +135,7 @@ export default function StudentProfile() {
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-on-surface">Personal and study details</h2>
             <p className="mt-2 text-sm text-on-surface-variant">
-              Update your contact information. Your official name, email, matric number, and study details are protected and can only be updated by an administrator.
+              Update your contact information. Your official name, matric number, and study details are protected. If your email has not been set, add a valid address and save it to lock it to your account.
             </p>
           </div>
 
@@ -185,9 +193,26 @@ export default function StudentProfile() {
                   Official student name cannot be edited by students. Contact the administrator if you need a correction.
                 </p>
               </ProfileField>
-              <ProfileField label="Email (not editable)" htmlFor="profile-email">
-                <input id="profile-email" value={profile.email || ''} readOnly className={`${inputClassName} cursor-not-allowed opacity-70`} />
-              </ProfileField>
+              {isPlaceholderEmail(profile.email) ? (
+                <ProfileField label="Email address" htmlFor="profile-email">
+                  <input
+                    id="profile-email"
+                    name="email"
+                    type="email"
+                    value={form.email || ''}
+                    onChange={updateField}
+                    autoComplete="email"
+                    className={inputClassName}
+                  />
+                  <p className="mt-1.5 text-xs text-on-surface-variant">
+                    Enter a valid email address. It will be locked after you save it.
+                  </p>
+                </ProfileField>
+              ) : (
+                <ProfileField label="Email (not editable)" htmlFor="profile-email">
+                  <input id="profile-email" value={profile.email || ''} readOnly className={`${inputClassName} cursor-not-allowed opacity-70`} />
+                </ProfileField>
+              )}
               <ProfileField label="Contact address" htmlFor="profile-address">
                 <textarea
                   id="profile-address"
