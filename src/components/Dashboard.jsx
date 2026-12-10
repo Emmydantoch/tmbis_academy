@@ -18,8 +18,10 @@ export default function Dashboard({ userRole = "student" }) {
     : 'Femi';
   const location = useLocation();
   const [courses, setCourses] = useState([]);
+  const [registeredCourses, setRegisteredCourses] = useState([]);
   const [coursesLoading, setCoursesLoading] = useState(true);
   const [coursesError, setCoursesError] = useState('');
+  const [registrationsError, setRegistrationsError] = useState('');
   const [dismissedAccessDeniedKey, setDismissedAccessDeniedKey] = useState(null);
   const [lecturerAssignments, setLecturerAssignments] = useState([]);
   const [timetable, setTimetable] = useState([]);
@@ -49,6 +51,29 @@ export default function Dashboard({ userRole = "student" }) {
       })
       .finally(() => {
         if (active) setCoursesLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [currentRole]);
+
+  useEffect(() => {
+    if (currentRole !== 'student') return undefined;
+
+    let active = true;
+    api.get('auth/student/course-registrations/', {
+      params: { registered_only: 'true' },
+    })
+      .then(({ data }) => {
+        if (active) {
+          setRegisteredCourses(data.registered_courses || []);
+          setRegistrationsError('');
+        }
+      })
+      .catch((requestError) => {
+        console.error('Unable to load registered student courses:', requestError);
+        if (active) setRegistrationsError('Unable to load your added course registrations right now.');
       });
 
     return () => {
@@ -192,12 +217,23 @@ export default function Dashboard({ userRole = "student" }) {
               <h3 className="font-headline-sm text-xl text-on-surface">
                 {currentRole === "student" ? "Active Courses" : "My Active Classes"}
               </h3>
+                {currentRole === "student" && (
+                  <Link to="/dashboard/registration" className="text-primary hover:underline">
+                    Manage registration
+                  </Link>
+                )}
                 {currentRole === "lecturer" && (
                   <Link to="/dashboard/my-courses" className="text-primary hover:underline">
                     View All
                   </Link>
                 )}
               </div>
+
+              {currentRole === 'student' && registrationsError && (
+                <p role="alert" className="mb-4 rounded-xl bg-error/10 px-4 py-3 text-sm text-error">
+                  {registrationsError}
+                </p>
+              )}
 
               {currentRole === 'student' ? (
                 coursesLoading ? (
@@ -206,7 +242,7 @@ export default function Dashboard({ userRole = "student" }) {
                   <p role="alert" className="rounded-xl bg-error/10 px-4 py-3 text-error">
                     {coursesError}
                   </p>
-                ) : courses.length === 0 ? (
+                ) : courses.length === 0 && registeredCourses.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-outline-variant p-8 text-center text-on-surface-variant">
                     <p className="font-semibold mb-2">No courses are assigned yet</p>
                     <p className="text-sm">
@@ -215,8 +251,11 @@ export default function Dashboard({ userRole = "student" }) {
                     </p>
                   </div>
                 ) : (
+                  <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {courses.map((course) => (
+                    {[...courses, ...registeredCourses.filter(
+                      (registeredCourse) => !courses.some((course) => course.id === registeredCourse.id)
+                    )].map((course) => (
                       <article
                         key={course.id}
                         className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-6 hover:border-primary transition-all"
@@ -224,6 +263,11 @@ export default function Dashboard({ userRole = "student" }) {
                         <p className="text-sm font-semibold text-primary">
                           {course.course_code}
                         </p>
+                        {course.registration_id && !courses.some((item) => item.id === course.id) && (
+                          <span className="mt-1 inline-block rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                            Added by you
+                          </span>
+                        )}
                         <h4 className="mt-2 text-lg font-semibold text-on-surface">
                           {course.title}
                         </h4>
@@ -240,6 +284,7 @@ export default function Dashboard({ userRole = "student" }) {
                       </article>
                     ))}
                   </div>
+                  </>
                 )
               ) : (
                 <>

@@ -9,14 +9,35 @@ export default function LecturerSchedule() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api.get('live-sessions/')
-      .then((response) => setSessions(response.data || []))
-      .catch(() => setError('Unable to load the live teaching schedule.'));
+    let active = true;
+    const fetchSessions = () => {
+      api.get('live-sessions/')
+        .then((response) => {
+          if (active) {
+            setSessions(response.data || []);
+            setError('');
+          }
+        })
+        .catch(() => {
+          if (active) setError('Unable to load the live teaching schedule.');
+        });
+    };
+    fetchSessions();
+    const sessionsInterval = setInterval(fetchSessions, 30000);
 
     api.get('auth/lecturer/timetable/')
-      .then(({ data }) => setTimetable(data.timetable || []))
+      .then(({ data }) => {
+        if (active) setTimetable(data.timetable || []);
+      })
       .catch(() => {})
-      .finally(() => setTimetableLoading(false));
+      .finally(() => {
+        if (active) setTimetableLoading(false);
+      });
+
+    return () => {
+      active = false;
+      clearInterval(sessionsInterval);
+    };
   }, []);
 
   return (

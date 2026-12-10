@@ -23,6 +23,7 @@ import AdminReports from './components/AdminReports';
 import AdminSettings from './components/AdminSettings';
 import AdmissionForm from './components/AdmissionForm';
 import Registration from './components/Registration';
+import CourseRegistration from './components/CourseRegistration';
 import ProtectedAdminRoute from './components/ProtectedAdminRoute';
 import ChangePassword from './components/ChangePassword';
 import ProtectedLecturerRoute from './components/ProtectedLecturerRoute';
@@ -60,6 +61,7 @@ function App() {
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="profile" element={<StudentProfile />} />
+          <Route path="registration" element={<CourseRegistration />} />
           <Route path="live-session" element={<LiveSession />} />
           <Route path="payment" element={<Payment />} />  
           <Route path="exams" element={<ExamsPortal />} />

@@ -100,7 +100,7 @@ export default function LiveSessions() {
 
   useEffect(() => {
     const initialFetch = setTimeout(fetchSessions, 0);
-    const interval = setInterval(fetchSessions, 60000);
+    const interval = setInterval(fetchSessions, 30000);
     return () => {
       clearTimeout(initialFetch);
       clearInterval(interval);

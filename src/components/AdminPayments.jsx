@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import api from '../api/axios';
 import SidebarLayout from './SidebarLayout';
 
@@ -11,26 +11,55 @@ export default function AdminPayments() {
     const [summary, setSummary] = useState(emptySummary);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [notice, setNotice] = useState('');
+    const [deletingPaymentId, setDeletingPaymentId] = useState(null);
+
+    const fetchPayments = useCallback(async () => {
+        try {
+            const response = await api.get('payments/admin/');
+            setPayments(response.data.payments || []);
+            setSummary(response.data.summary || emptySummary);
+            setError('');
+        } catch (err) {
+            console.error('Failed to load payment data:', err);
+            setError('Unable to load live payment data right now.');
+        } finally {
+            setLoading(false);
+        }
+    }, []);
 
     useEffect(() => {
-        const fetchPayments = async () => {
-            try {
-                const response = await api.get('payments/admin/');
-                setPayments(response.data.payments || []);
-                setSummary(response.data.summary || emptySummary);
-                setError('');
-            } catch (err) {
-                console.error('Failed to load payment data:', err);
-                setError('Unable to load live payment data right now.');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchPayments();
+        const initialFetch = window.setTimeout(fetchPayments, 0);
         const intervalId = setInterval(fetchPayments, 30000);
-        return () => clearInterval(intervalId);
-    }, []);
+        return () => {
+            window.clearTimeout(initialFetch);
+            clearInterval(intervalId);
+        };
+    }, [fetchPayments]);
+
+    const deletePayment = async (payment) => {
+        const confirmed = window.confirm(
+            `Permanently delete the ${payment.status.toLowerCase()} payment ${payment.id}? This cannot be undone. Verify pending transactions with Paystack first. Successful payments cannot be deleted.`
+        );
+        if (!confirmed) return;
+
+        setDeletingPaymentId(payment.record_id);
+        setError('');
+        setNotice('');
+        try {
+            await api.delete(`payments/admin/${payment.record_id}/`);
+            setNotice(`Payment ${payment.id} was deleted.`);
+            await fetchPayments();
+        } catch (requestError) {
+            console.error('Unable to delete payment:', requestError);
+            setError(
+                requestError.response?.data?.detail ||
+                'Unable to delete this payment. Please try again.'
+            );
+        } finally {
+            setDeletingPaymentId(null);
+        }
+    };
 
     const filteredPayments = payments.filter((payment) =>
         (filterStatus === 'All' || payment.status === filterStatus) &&
@@ -72,6 +101,11 @@ export default function AdminPayments() {
             {error && (
                 <div className="mb-6 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
                     {error}
+                </div>
+            )}
+            {notice && (
+                <div role="status" className="mb-6 rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm text-primary">
+                    {notice}
                 </div>
             )}
 
@@ -131,11 +165,17 @@ export default function AdminPayments() {
                     <th className="text-left px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-label-md text-on-surface-variant uppercase text-xs tracking-widest">Date</th>
                     <th className="text-left px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-label-md text-on-surface-variant uppercase text-xs tracking-widest">Status</th>
                     <th className="text-right px-4 sm:px-6 lg:px-8 py-4 sm:py-5 font-label-md text-on-surface-variant uppercase text-xs tracking-widest">Amount</th>
-                    <th></th>
+                    <th className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 text-right font-label-md text-on-surface-variant uppercase text-xs tracking-widest">Action</th>
                 </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/10">
-                {filteredPayments.map((payment) => (
+                {filteredPayments.length === 0 ? (
+                    <tr>
+                        <td colSpan="7" className="px-6 py-10 text-center text-sm text-on-surface-variant">
+                            No payments match the selected filters.
+                        </td>
+                    </tr>
+                ) : filteredPayments.map((payment) => (
                     <tr key={payment.id} className="hover:bg-surface-container-high transition-colors">
                     <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
                         <div className="font-medium text-on-surface">{payment.student}</div>
@@ -155,9 +195,26 @@ export default function AdminPayments() {
                     </td>
                     <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-right font-bold text-primary whitespace-nowrap">{formatCurrency(payment.amount)}</td>
                     <td className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-right">
-                        <button className="p-2 hover:bg-surface-container rounded-xl transition-colors">
-                        <span className="material-symbols-outlined">more_vert</span>
-                        </button>
+                        {payment.status === 'Paid' ? (
+                            <span
+                                title="Successful payments are protected"
+                                className="inline-flex items-center gap-1 text-xs text-on-surface-variant"
+                            >
+                                <span className="material-symbols-outlined text-base">lock</span>
+                                Protected
+                            </span>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => deletePayment(payment)}
+                                disabled={deletingPaymentId === payment.record_id}
+                                aria-label={`Delete payment ${payment.id}`}
+                                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-error hover:bg-error/10 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                <span className="material-symbols-outlined text-base">delete</span>
+                                {deletingPaymentId === payment.record_id ? 'Deleting…' : 'Delete'}
+                            </button>
+                        )}
                     </td>
                     </tr>
                 ))}

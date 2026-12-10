@@ -118,6 +118,7 @@ export default function DashboardLayout() {
     { to: '/', icon: 'home', label: 'Home' },
     { to: '/dashboard/faculty', icon: 'group', label: 'Faculty' },
     { to: '/dashboard/library', icon: 'library_books', label: 'Library' },
+    { to: '/dashboard/registration', icon: 'assignment_add', label: 'Course Registration' },
     { to: '/dashboard/live-session', icon: 'videocam', label: 'Live Sessions' },
     { to: '/dashboard/exams', icon: 'quiz', label: 'Exams & Tests' },
     { to: '/dashboard/payment', icon: 'account_balance_wallet', label: 'Payments' },
