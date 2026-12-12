@@ -9,6 +9,7 @@ import StudentProfile from './components/StudentProfile';
 import LiveSession from './components/LiveSession';
 import Payment from './components/Payment';
 import PaymentSuccess from './components/PaymentSuccess';
+import StudentReceipts from './components/StudentReceipts';
 import ExamView from './components/ExamView';
 import Resources from './components/Resources';
 import Library from './components/Library';
@@ -64,6 +65,7 @@ function App() {
           <Route path="registration" element={<CourseRegistration />} />
           <Route path="live-session" element={<LiveSession />} />
           <Route path="payment" element={<Payment />} />  
+          <Route path="receipts" element={<StudentReceipts />} />
           <Route path="exams" element={<ExamsPortal />} />
           <Route path="exams/:examId" element={<ExamView />} />
           <Route path="resources" element={<Resources />} />

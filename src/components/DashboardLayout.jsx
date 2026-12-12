@@ -37,6 +37,7 @@ export default function DashboardLayout() {
   const mustChangePassword = Boolean(profile?.must_change_password);
   const allowedRestrictedPaths = [
     '/dashboard/payment',
+    '/dashboard/receipts',
     '/dashboard/profile',
     '/dashboard/change-password',
   ];
@@ -122,6 +123,7 @@ export default function DashboardLayout() {
     { to: '/dashboard/live-session', icon: 'videocam', label: 'Live Sessions' },
     { to: '/dashboard/exams', icon: 'quiz', label: 'Exams & Tests' },
     { to: '/dashboard/payment', icon: 'account_balance_wallet', label: 'Payments' },
+    { to: '/dashboard/receipts', icon: 'receipt_long', label: 'Receipts' },
     { to: '/dashboard/resources', icon: 'article', label: 'Resources' },
     { to: '/dashboard/journals', icon: 'menu_book', label: 'Open Journals' },
     { to: '/dashboard/study-studio', icon: 'auto_awesome', label: 'Study Studio' },
@@ -144,7 +146,12 @@ export default function DashboardLayout() {
   const visibleNavItems = mustChangePassword
     ? [{ to: '/dashboard/change-password', icon: 'lock_reset', label: 'Set Password', exact: true }]
     : isPaymentRestricted
-    ? studentNavItems.filter((item) => item.exact || item.to === '/dashboard/payment')
+    ? studentNavItems.filter(
+        (item) =>
+          item.exact ||
+          item.to === '/dashboard/payment' ||
+          item.to === '/dashboard/receipts'
+      )
     : navItems;
 
   const isActive = (item) => {

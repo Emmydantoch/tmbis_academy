@@ -25,8 +25,8 @@ export default function PaymentSuccess() {
 
         if (res.data?.status === 'success') {
           setIsVerified(true);
-          setMessage('Payment confirmed! Redirecting to home...');
-          redirectTimer = setTimeout(() => navigate('/'), 1500);
+          setMessage('Payment confirmed! Redirecting to your receipts...');
+          redirectTimer = setTimeout(() => navigate('/dashboard/receipts'), 1500);
         } else {
           setMessage('Payment not confirmed yet. Please wait a few moments.');
         }
@@ -56,11 +56,11 @@ export default function PaymentSuccess() {
         <h2 className="text-2xl font-bold mb-3 text-on-surface">Payment Status</h2>
         <p className="text-on-surface-variant mb-8">{message}</p>
         <Link
-          to="/"
+          to={isVerified ? '/dashboard/receipts' : '/'}
           className="inline-flex items-center justify-center gap-2 w-full py-3 bg-primary text-on-primary rounded-xl font-bold hover:brightness-110 transition-all"
         >
           <span className="material-symbols-outlined">home</span>
-          Go to Home
+          {isVerified ? 'View Receipts' : 'Go to Home'}
         </Link>
       </div>
     </div>
