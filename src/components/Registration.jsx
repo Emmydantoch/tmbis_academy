@@ -398,11 +398,21 @@ export default function Registration() {
                       id="profile-picture"
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
-                      onChange={(event) => setProfilePicture(event.target.files?.[0] || null)}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0] || null;
+                        if (file && file.size > 20 * 1024) {
+                          setError('Profile photo or passport upload must be 20 KB or smaller.');
+                          event.target.value = '';
+                          setProfilePicture(null);
+                          return;
+                        }
+                        setError('');
+                        setProfilePicture(file);
+                      }}
                       className={`${inputClassName} file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-2 file:text-on-primary`}
                     />
                     <span className="mt-1 block text-xs text-on-surface-variant">
-                      You can add or change this later from your profile menu.
+                      Maximum 20 KB. You can add or change this later from your profile menu.
                     </span>
                   </Field>
                 </div>

@@ -63,9 +63,17 @@ export default function Library() {
       setMessage('Please choose a file to upload.');
       return;
     }
+    const isVideo = uploadMode === 'video' || isVideoFile(file.name, file.type);
+    if (isVideo && file.size > 100 * 1024 * 1024) {
+      setMessage('Video uploads must be 100 MB or smaller.');
+      return;
+    }
+    if (!isVideo && file.size > 2 * 1024 * 1024) {
+      setMessage('Material uploads must be 2 MB or smaller.');
+      return;
+    }
 
     const formData = new FormData();
-    const isVideo = uploadMode === 'video' || isVideoFile(file.name, file.type);
     formData.append('title', title || file.name);
     formData.append('description', description);
     formData.append('course', course);
@@ -279,6 +287,11 @@ export default function Library() {
               onChange={(e) => setFile(e.target.files?.[0] || null)}
               className="w-full rounded-2xl border border-dashed border-outline-variant p-4"
             />
+            <p className="text-xs text-on-surface-variant">
+              {uploadMode === 'video'
+                ? 'Maximum video size: 100 MB.'
+                : 'Maximum material size: 2 MB.'}
+            </p>
             {message ? <p className="text-sm text-primary">{message}</p> : null}
             <button
               type="submit"

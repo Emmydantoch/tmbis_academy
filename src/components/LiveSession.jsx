@@ -229,6 +229,12 @@ export default function LiveSessions() {
       setRecordingSessionId(null);
       return;
     }
+    if (blob.size > 100 * 1024 * 1024) {
+      setError('Video recording must be 100 MB or smaller.');
+      setUploading(false);
+      setRecordingSessionId(null);
+      return;
+    }
 
     try {
       const form = new FormData();

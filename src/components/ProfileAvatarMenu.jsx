@@ -106,6 +106,10 @@ export default function ProfileAvatarMenu({
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
+    if (file.size > 20 * 1024) {
+      setError('Profile photo or passport upload must be 20 KB or smaller.');
+      return;
+    }
 
     setSaving(true);
     setError('');
