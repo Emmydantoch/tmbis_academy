@@ -292,7 +292,6 @@ export default function Library() {
                 ? 'Maximum video size: 100 MB.'
                 : 'Maximum material size: 2 MB.'}
             </p>
-            {message ? <p className="text-sm text-primary">{message}</p> : null}
             <button
               type="submit"
               disabled={uploading}
@@ -300,6 +299,11 @@ export default function Library() {
             >
               {uploading ? 'Uploading...' : uploadMode === 'video' ? 'Upload Video' : 'Upload Material'}
             </button>
+            {message ? (
+              <p role="status" className="text-sm text-primary">
+                {message}
+              </p>
+            ) : null}
           </form>
         </div>
       ) : null}

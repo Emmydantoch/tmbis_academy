@@ -190,11 +190,6 @@ export default function Payment() {
                 </div>
               ) : (
               <form onSubmit={handlePayment} className="space-y-6">
-                  {error && (
-                    <div className="rounded-xl bg-error/10 border border-error/30 px-4 py-3 text-sm text-error">
-                      {error}
-                    </div>
-                  )}
                   {statusError && (
                     <div role="alert" className="rounded-xl bg-error/10 border border-error/30 px-4 py-3 text-sm text-error">
                       {statusError}
@@ -290,12 +285,19 @@ export default function Payment() {
                   </div>
 
                   {step === 1 && (
-                    <button
-                      type="submit"
-                      className="w-full py-5 bg-primary text-on-primary font-bold rounded-2xl text-lg hover:brightness-110 transition-all"
-                    >
-                      Proceed
-                    </button>
+                    <div>
+                      <button
+                        type="submit"
+                        className="w-full py-5 bg-primary text-on-primary font-bold rounded-2xl text-lg hover:brightness-110 transition-all"
+                      >
+                        Proceed
+                      </button>
+                      {error && (
+                        <div role="alert" className="mt-3 rounded-xl bg-error/10 border border-error/30 px-4 py-3 text-sm text-error">
+                          {error}
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   {step === 2 && !transferPending && (
@@ -367,6 +369,11 @@ export default function Payment() {
                           )}
                         </button>
                       </div>
+                      {error && (
+                        <div role="alert" className="mt-3 rounded-xl bg-error/10 border border-error/30 px-4 py-3 text-sm text-error">
+                          {error}
+                        </div>
+                      )}
                     </div>
                   )}
 
