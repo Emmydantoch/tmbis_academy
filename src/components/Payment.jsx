@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import { EXAM_FEE, PROGRAMME_TYPES } from '../constants/programmeFees';
+import { PAYMENT_ACCOUNT } from '../constants/paymentAccount';
 
 export default function Payment() {
   const navigate = useNavigate();
@@ -386,15 +387,15 @@ export default function Payment() {
                       <div className="grid gap-3 text-sm text-on-surface">
                         <div className="rounded-2xl bg-surface-container p-4 border border-outline-variant">
                           <p className="font-semibold">Bank Name</p>
-                          <p>Sterling Bank</p>
+                          <p>{PAYMENT_ACCOUNT.bankName}</p>
                         </div>
                         <div className="rounded-2xl bg-surface-container p-4 border border-outline-variant">
                           <p className="font-semibold">Account Name</p>
-                          <p>TMB INTERNATIONAL LTD</p>
+                          <p>{PAYMENT_ACCOUNT.accountName}</p>
                         </div>
                         <div className="rounded-2xl bg-surface-container p-4 border border-outline-variant">
                           <p className="font-semibold">Account Number</p>
-                          <p>0148535902</p>
+                          <p>{PAYMENT_ACCOUNT.accountNumber}</p>
                         </div>
                         <div className="rounded-2xl bg-surface-container p-4 border border-outline-variant">
                           <p className="font-semibold">Reference</p>
