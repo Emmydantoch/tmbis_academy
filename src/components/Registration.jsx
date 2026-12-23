@@ -196,6 +196,13 @@ export default function Registration() {
           </div>
         ) : activeTab === 'student' ? (
           <form onSubmit={handleStudentSubmit} className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm text-on-surface md:col-span-2">
+              Already listed on an approved EKSU Part-time intake roster?{' '}
+              <Link to="/register/intake" className="font-semibold text-primary hover:underline">
+                Set up your intake account here
+              </Link>
+              .
+            </div>
             <Field label="Student type *" htmlFor="student-type">
               <select
                 id="student-type"

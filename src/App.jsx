@@ -18,12 +18,15 @@ import Contact from './components/Contact';
 import AdminDashboard from './components/AdminDashboard';
 import AdminPayments from './components/AdminPayments';
 import AdminUsers from './components/AdminUsers';
+import AdminIntakes from './components/AdminIntakes';
 import AdminCourses from './components/AdminCourses';
 import AdminAcademics from './components/AdminAcademics';
 import AdminReports from './components/AdminReports';
 import AdminSettings from './components/AdminSettings';
 import AdmissionForm from './components/AdmissionForm';
 import Registration from './components/Registration';
+import IntakeRegistration from './components/IntakeRegistration';
+import IntakeInformation from './components/IntakeInformation';
 import CourseRegistration from './components/CourseRegistration';
 import ProtectedAdminRoute from './components/ProtectedAdminRoute';
 import ChangePassword from './components/ChangePassword';
@@ -49,6 +52,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Registration />} />
         <Route path="/registration" element={<Registration />} />
+        <Route path="/register/intake" element={<IntakeRegistration />} />
+        <Route path="/register/intake/setup" element={<IntakeRegistration />} />
         <Route path="/apply" element={<AdmissionForm />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
         <Route path="/payment" element={<Payment />} />
@@ -61,6 +66,7 @@ function App() {
         {/* Dashboard Routes — nested under DashboardLayout */}
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
+          <Route path="intake-information" element={<IntakeInformation />} />
           <Route path="profile" element={<StudentProfile />} />
           <Route path="registration" element={<CourseRegistration />} />
           <Route path="live-session" element={<LiveSession />} />
@@ -90,6 +96,7 @@ function App() {
         {/* Admin Routes */}
         <Route path="/admin/dashboard" element={<ProtectedAdminRoute><AdminDashboard /></ProtectedAdminRoute>} />
         <Route path="/admin/users" element={<ProtectedAdminRoute><AdminUsers /></ProtectedAdminRoute>} />
+        <Route path="/admin/intakes" element={<ProtectedAdminRoute><AdminIntakes /></ProtectedAdminRoute>} />
         <Route path="/admin/registrations" element={<ProtectedAdminRoute><AdminUsers pendingOldStudentRegistrationsOnly /></ProtectedAdminRoute>} />
         <Route path="/admin/courses" element={<ProtectedAdminRoute><AdminCourses /></ProtectedAdminRoute>} />
         <Route path="/admin/academics" element={<ProtectedAdminRoute><AdminAcademics /></ProtectedAdminRoute>} />

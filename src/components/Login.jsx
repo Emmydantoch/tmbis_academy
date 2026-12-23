@@ -91,6 +91,8 @@ export default function Login() {
         }
       } else if (justActivated || user.must_change_password) {
         navigate('/dashboard/change-password');  // First login — set password
+      } else if (user.intake_access_only) {
+        navigate('/dashboard/intake-information');
       } else {
         if (savedRedirect && (savedRedirect.startsWith('/dashboard') || savedRedirect.startsWith('/resources') || savedRedirect.startsWith('/library'))) {
           navigate(savedRedirect);
@@ -159,7 +161,7 @@ export default function Login() {
                 Welcome Back
               </h1>
               <p className="mt-2 font-body-md text-body-md text-on-surface-variant">
-                Login to access your student portal, only after successful Tuition Payment.
+                Sign in with your email and password. Intake students can view notices and make payments before full portal access is enabled.
               </p>
             </div>
 
@@ -268,10 +270,16 @@ export default function Login() {
             </div> */}
 
             <p className="mt-8 text-center font-body-md text-body-md text-on-surface-variant">
-              New to EKSU Portal?{' '}
-              <Link to="/apply" className="text-primary hover:underline font-medium">
-                Enroll Now
-              </Link>
+            New to EKSU Portal?{' '}
+            <Link to="/apply" className="text-primary hover:underline font-medium">
+              Enroll Now
+            </Link>
+            </p>
+            <p className="mt-3 text-center text-sm text-on-surface-variant">
+            Already on an approved EKSU Part-time intake roster?{' '}
+            <Link to="/register/intake" className="font-medium text-primary hover:underline">
+              Set up your account
+            </Link>
             </p>
           </div>
 

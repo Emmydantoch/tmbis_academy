@@ -169,6 +169,7 @@ export default function AdminUsers({
     { icon: 'dashboard', label: 'Dashboard', to: '/admin/dashboard' },
     { icon: 'people', label: 'Users', to: '/admin/users', active: !pendingOldStudentRegistrationsOnly },
     { icon: 'how_to_reg', label: 'Old Student Registrations', to: '/admin/registrations', active: pendingOldStudentRegistrationsOnly },
+    { icon: 'groups', label: 'Student Intakes', to: '/admin/intakes' },
     { icon: 'school', label: 'Courses', to: '/admin/courses' },
     { icon: 'library_books', label: 'Academic Management', to: '/admin/academics' },
     { icon: 'quiz', label: 'Exams & Tests', to: '/admin/exams' },
