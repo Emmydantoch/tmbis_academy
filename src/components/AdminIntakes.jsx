@@ -26,6 +26,13 @@ export default function AdminIntakes() {
   const [workbook, setWorkbook] = useState(null);
   const [fileInputKey, setFileInputKey] = useState(0);
   const [result, setResult] = useState(null);
+  const [offerCampaign, setOfferCampaign] = useState(null);
+  const [offerLoading, setOfferLoading] = useState(false);
+  const [offerStarting, setOfferStarting] = useState(false);
+  const [offerRetrying, setOfferRetrying] = useState(false);
+  const [offerSampleReady, setOfferSampleReady] = useState(false);
+  const [offerReviewed, setOfferReviewed] = useState(false);
+  const [offerError, setOfferError] = useState('');
   const [loading, setLoading] = useState(true);
   const [savingIntake, setSavingIntake] = useState(false);
   const [importing, setImporting] = useState(false);
@@ -51,10 +58,39 @@ export default function AdminIntakes() {
     }
   }, []);
 
+  const loadOfferCampaign = useCallback(async () => {
+    if (!selectedIntakeId) {
+      setOfferCampaign(null);
+      return;
+    }
+    setOfferLoading(true);
+    setOfferError('');
+    try {
+      const response = await api.get(
+        `auth/admin-intakes/${selectedIntakeId}/offer-campaign/`
+      );
+      setOfferCampaign(response.data);
+    } catch (requestError) {
+      console.error('Failed to load offer-letter campaign:', requestError);
+      setOfferError(
+        requestError.response?.data?.detail
+        || 'Unable to load offer-letter campaign information.'
+      );
+    } finally {
+      setOfferLoading(false);
+    }
+  }, [selectedIntakeId]);
+
   useEffect(() => {
     const timeoutId = window.setTimeout(loadIntakes, 0);
     return () => window.clearTimeout(timeoutId);
   }, [loadIntakes]);
+
+  useEffect(() => {
+    if (!selectedIntakeId) return undefined;
+    const timeoutId = window.setTimeout(loadOfferCampaign, 0);
+    return () => window.clearTimeout(timeoutId);
+  }, [loadOfferCampaign, selectedIntakeId]);
 
   const createIntake = async (event) => {
     event.preventDefault();
@@ -109,6 +145,7 @@ export default function AdminIntakes() {
         setWorkbook(null);
         setFileInputKey((current) => current + 1);
         await loadIntakes();
+        await loadOfferCampaign();
       }
     } catch (requestError) {
       console.error('Failed to process student intake roster:', requestError);
@@ -125,6 +162,100 @@ export default function AdminIntakes() {
       `Import ${planned} student record(s) into this intake? ${skipped} invalid row(s) will be skipped.`
     )) return;
     uploadRoster(true);
+  };
+
+  const downloadOfferSample = async () => {
+    if (!selectedIntakeId) return;
+    setOfferError('');
+    try {
+      const response = await api.get(
+        `auth/admin-intakes/${selectedIntakeId}/offer-preview/`,
+        { responseType: 'blob' }
+      );
+      const objectUrl = window.URL.createObjectURL(response.data);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = 'EKSU-offer-letter-sample.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
+      setOfferSampleReady(true);
+      setOfferReviewed(false);
+    } catch (requestError) {
+      console.error('Failed to download offer-letter sample:', requestError);
+      setOfferError('Unable to generate the sample offer letter.');
+    }
+  };
+
+  const startOfferCampaign = async () => {
+    if (!selectedIntakeId || !offerCampaign) return;
+    const count = offerCampaign.eligible_count;
+    const confirmed = window.confirm(
+      `Queue personalized offer letters for all ${count} eligible students? `
+      + `The system will send up to ${offerCampaign.daily_limit} per WAT day. `
+      + 'Each student gets 14 calendar days from their own successful send date.'
+    );
+    if (!confirmed) return;
+    setOfferStarting(true);
+    setOfferError('');
+    setNotice('');
+    try {
+      const response = await api.post(
+        `auth/admin-intakes/${selectedIntakeId}/offer-campaign/`,
+        { confirm: true }
+      );
+      setNotice(response.data.detail);
+      await loadOfferCampaign();
+    } catch (requestError) {
+      console.error('Failed to queue offer-letter campaign:', requestError);
+      const details = requestError.response?.data;
+      setOfferError(
+        details?.detail
+        || (details?.issues?.length
+          ? details.issues.map((issue) => `${issue.name || issue.email}: ${issue.issues.join(' ')}`).join(' ')
+          : 'Unable to queue the offer-letter campaign.')
+      );
+      if (details?.issues) {
+        setOfferCampaign((current) => ({
+          ...current,
+          issues: details.issues,
+          issues_truncated: details.issues_truncated || 0,
+          blocked_count: details.blocked_count || details.issues.length,
+        }));
+      }
+    } finally {
+      setOfferStarting(false);
+    }
+  };
+
+  const retryFailedOfferLetters = async () => {
+    if (!selectedIntakeId || !offerCampaign?.campaign) return;
+    const confirmed = window.confirm(
+      `Requeue ${offerCampaign.campaign.failed} failed offer letter(s)? `
+      + 'Only failed recipients will be retried. If the email provider accepted a message '
+      + 'before reporting an error, a student could receive a duplicate.'
+    );
+    if (!confirmed) return;
+    setOfferRetrying(true);
+    setOfferError('');
+    setNotice('');
+    try {
+      const response = await api.post(
+        `auth/admin-intakes/${selectedIntakeId}/offer-campaign/`,
+        { action: 'retry_failed', confirm: true }
+      );
+      setNotice(response.data.detail);
+      await loadOfferCampaign();
+    } catch (requestError) {
+      console.error('Failed to requeue offer-letter deliveries:', requestError);
+      setOfferError(
+        requestError.response?.data?.detail
+        || 'Unable to requeue failed offer-letter deliveries.'
+      );
+    } finally {
+      setOfferRetrying(false);
+    }
   };
 
   const selectedIntake = intakes.find(
@@ -216,6 +347,9 @@ export default function AdminIntakes() {
                 onChange={(event) => {
                   setSelectedIntakeId(event.target.value);
                   setResult(null);
+                  setOfferCampaign(null);
+                  setOfferSampleReady(false);
+                  setOfferReviewed(false);
                 }}
                 disabled={loading || intakes.length === 0}
               >
@@ -306,11 +440,162 @@ export default function AdminIntakes() {
           )}
         </section>
 
+        <section className="rounded-3xl border border-outline-variant bg-surface-container p-5 sm:p-7">
+          <h2 className="text-xl font-bold text-on-surface">Personalized offer letters</h2>
+          <p className="mt-2 text-sm leading-6 text-on-surface-variant">
+            Review a sample PDF and the recipient checks before queuing. Each student receives
+            a private PDF with their name, department, issue date, and individual 14-day
+            acceptance deadline. Delivery is automatically limited to 300 students per WAT day.
+          </p>
+
+          {!selectedIntakeId ? (
+            <p className="mt-4 text-sm text-on-surface-variant">Select an intake to review its offer-letter campaign.</p>
+          ) : offerLoading ? (
+            <p className="mt-4 text-sm text-on-surface-variant">Checking roster eligibility and campaign status...</p>
+          ) : offerCampaign ? (
+            <>
+              <dl className="mt-5 grid grid-cols-2 gap-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4 text-sm sm:grid-cols-4">
+                <Summary label="Roster students" value={offerCampaign.student_count} />
+                <Summary label="Eligible" value={offerCampaign.eligible_count} />
+                <Summary label="Blocked" value={offerCampaign.blocked_count} />
+                <Summary label="Daily limit (WAT)" value={offerCampaign.daily_limit} />
+              </dl>
+
+              {offerCampaign.campaign && (
+                <div className="mt-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-semibold text-on-surface">Campaign progress</h3>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold capitalize text-primary">
+                        {offerCampaign.campaign.status.replaceAll('_', ' ')}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={loadOfferCampaign}
+                        className="rounded-lg border border-primary px-3 py-1 text-xs font-semibold text-primary"
+                      >
+                        Refresh
+                      </button>
+                    </div>
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+                    <Summary label="Sent" value={offerCampaign.campaign.sent} />
+                    <Summary label="Pending" value={offerCampaign.campaign.pending} />
+                    <Summary label="Sending" value={offerCampaign.campaign.sending} />
+                    <Summary label="Failed" value={offerCampaign.campaign.failed} />
+                  </dl>
+                  {offerCampaign.campaign.failed > 0 && (
+                    <div className="mt-4 border-t border-outline-variant pt-4">
+                      <h4 className="text-sm font-semibold text-error">Failed deliveries</h4>
+                      <ul className="mt-2 max-h-48 space-y-2 overflow-y-auto text-xs text-on-surface-variant">
+                        {offerCampaign.campaign.failures.map((failure) => (
+                          <li key={`${failure.recipient_email}-${failure.attempt_count}`}>
+                            <span className="font-semibold text-on-surface">
+                              {failure.recipient_name} ({failure.recipient_email})
+                            </span>
+                            {' — '}
+                            {failure.last_error || `${failure.attempt_count} attempt(s)`}
+                          </li>
+                        ))}
+                      </ul>
+                      {offerCampaign.campaign.failures_truncated > 0 && (
+                        <p className="mt-2 text-xs text-on-surface-variant">
+                          {offerCampaign.campaign.failures_truncated} more failed delivery(s) not shown.
+                        </p>
+                      )}
+                      {offerCampaign.campaign.status === 'needs_attention' && (
+                        <button
+                          type="button"
+                          onClick={retryFailedOfferLetters}
+                          disabled={offerRetrying}
+                          className="mt-4 rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary disabled:opacity-50"
+                        >
+                          {offerRetrying ? 'Requeuing…' : 'Retry failed deliveries'}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {offerCampaign.blocked_count > 0 && (
+                <div className="mt-4 rounded-2xl border border-error/30 bg-error/10 p-4">
+                  <h3 className="font-semibold text-error">Correct these records before sending</h3>
+                  <ul className="mt-2 max-h-56 space-y-2 overflow-y-auto text-sm text-on-surface-variant">
+                    {offerCampaign.issues.map((issue) => (
+                      <li key={issue.enrollment_id}>
+                        {issue.name || issue.email || `Enrollment ${issue.enrollment_id}`}: {issue.issues.join(' ')}
+                      </li>
+                    ))}
+                  </ul>
+                  {offerCampaign.issues_truncated > 0 && (
+                    <p className="mt-2 text-xs text-on-surface-variant">
+                      {offerCampaign.issues_truncated} more blocked record(s) not shown.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {!offerCampaign.campaign && (
+                <div className="mt-5 space-y-4">
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={downloadOfferSample}
+                      disabled={offerCampaign.eligible_count === 0}
+                      className="rounded-xl border border-primary px-5 py-3 font-semibold text-primary disabled:opacity-50"
+                    >
+                      Download sample offer PDF
+                    </button>
+                    <button
+                      type="button"
+                      onClick={loadOfferCampaign}
+                      className="rounded-xl border border-outline-variant px-5 py-3 font-semibold text-on-surface-variant"
+                    >
+                      Refresh eligibility
+                    </button>
+                  </div>
+                  {offerSampleReady && offerCampaign.blocked_count === 0 && (
+                    <label className="flex items-start gap-3 text-sm text-on-surface">
+                      <input
+                        type="checkbox"
+                        checked={offerReviewed}
+                        onChange={(event) => setOfferReviewed(event.target.checked)}
+                        className="mt-1 accent-primary"
+                      />
+                      <span>
+                        I reviewed the sample PDF and recipient count, and approve queuing
+                        offer letters for this entire intake.
+                      </span>
+                    </label>
+                  )}
+                  <button
+                    type="button"
+                    onClick={startOfferCampaign}
+                    disabled={
+                      offerStarting
+                      || !offerReviewed
+                      || offerCampaign.eligible_count === 0
+                      || offerCampaign.blocked_count > 0
+                    }
+                    className="rounded-xl bg-primary px-5 py-3 font-semibold text-on-primary disabled:opacity-50"
+                  >
+                    {offerStarting ? 'Queuing campaign…' : 'Approve and queue offer letters'}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : null}
+
+          {offerError && (
+            <div role="alert" className="mt-4 rounded-xl border border-error/40 bg-error/10 p-4 text-sm text-error">
+              {offerError}
+            </div>
+          )}
+        </section>
+
         <section className="rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm text-on-surface-variant">
-          After import, students can visit the{' '}
-          <a href="/payment" className="font-semibold text-primary underline">payment page</a>
-          {' '}and use the email in the roster, then select the intake&apos;s payment type.
-          A successful payment sends their account activation instructions. The import itself does not send emails.
+          After import, students use the intake account setup page with their roster email and JAMB number to receive a secure password-setup link. Their JAMB number is used to match the roster; it is not their password. Importing the roster does not send emails.
         </section>
 
         {error && (

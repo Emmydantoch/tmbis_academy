@@ -6,6 +6,7 @@ export default function IntakeInformation() {
   const [intakes, setIntakes] = useState([]);
   const [notices, setNotices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [downloadingOfferId, setDownloadingOfferId] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -36,6 +37,30 @@ export default function IntakeInformation() {
       active = false;
     };
   }, []);
+
+  const downloadOfferLetter = async (intake) => {
+    setDownloadingOfferId(intake.intake_id);
+    setError('');
+    try {
+      const response = await api.get(
+        `auth/student/intakes/${intake.intake_id}/offer-letter/`,
+        { responseType: 'blob' }
+      );
+      const objectUrl = window.URL.createObjectURL(response.data);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = `EKSU-offer-letter-${intake.intake_id}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
+    } catch (requestError) {
+      console.error('Failed to download the intake offer letter:', requestError);
+      setError('Your offer letter could not be downloaded. Please try again later.');
+    } finally {
+      setDownloadingOfferId(null);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-8">
@@ -93,6 +118,24 @@ export default function IntakeInformation() {
                     </dd>
                   </div>
                 </dl>
+                {intake.offer_letter_available && (
+                  <div className="mt-4 border-t border-outline-variant pt-4">
+                    <p className="text-xs text-on-surface-variant">
+                      Sent {formatWATDate(intake.offer_letter_sent_at)}
+                    </p>
+                    <p className="mt-1 text-xs text-on-surface-variant">
+                      Acceptance deadline: {formatWATDate(intake.offer_letter_acceptance_deadline)}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => downloadOfferLetter(intake)}
+                      disabled={downloadingOfferId === intake.intake_id}
+                      className="mt-3 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-on-primary disabled:opacity-50"
+                    >
+                      {downloadingOfferId === intake.intake_id ? 'Preparing PDF…' : 'Download offer letter'}
+                    </button>
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -127,4 +170,13 @@ export default function IntakeInformation() {
       </section>
     </div>
   );
+}
+
+function formatWATDate(value) {
+  if (!value) return 'Not available';
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Africa/Lagos',
+  }).format(new Date(value));
 }
