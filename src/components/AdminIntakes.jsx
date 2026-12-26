@@ -25,6 +25,17 @@ export default function AdminIntakes() {
   const [paymentMode, setPaymentMode] = useState('utme');
   const [workbook, setWorkbook] = useState(null);
   const [fileInputKey, setFileInputKey] = useState(0);
+  const [showAddStudentForm, setShowAddStudentForm] = useState(false);
+  const [studentForm, setStudentForm] = useState({
+    full_name: '',
+    email: '',
+    jamb_registration_number: '',
+    department: '',
+    phone_number: '',
+  });
+  const [addingStudent, setAddingStudent] = useState(false);
+  const [addStudentError, setAddStudentError] = useState('');
+  const [addStudentNotice, setAddStudentNotice] = useState('');
   const [result, setResult] = useState(null);
   const [offerCampaign, setOfferCampaign] = useState(null);
   const [offerLoading, setOfferLoading] = useState(false);
@@ -91,6 +102,42 @@ export default function AdminIntakes() {
     const timeoutId = window.setTimeout(loadOfferCampaign, 0);
     return () => window.clearTimeout(timeoutId);
   }, [loadOfferCampaign, selectedIntakeId]);
+
+  const addSingleStudent = async (event) => {
+    event.preventDefault();
+    if (!selectedIntakeId) return;
+    setAddingStudent(true);
+    setAddStudentError('');
+    setAddStudentNotice('');
+    try {
+      const response = await api.post(
+        `auth/admin-intakes/${selectedIntakeId}/students/`,
+        studentForm
+      );
+      setAddStudentNotice(response.data.detail);
+      setStudentForm({
+        full_name: '',
+        email: '',
+        jamb_registration_number: '',
+        department: '',
+        phone_number: '',
+      });
+      await loadIntakes();
+      await loadOfferCampaign();
+    } catch (requestError) {
+      console.error('Failed to add a student to the intake:', requestError);
+      const data = requestError.response?.data;
+      setAddStudentError(
+        data?.detail
+        || Object.entries(data || {})
+          .map(([field, messages]) => `${field}: ${Array.isArray(messages) ? messages.join(' ') : messages}`)
+          .join(' ')
+        || 'Unable to add this student.'
+      );
+    } finally {
+      setAddingStudent(false);
+    }
+  };
 
   const createIntake = async (event) => {
     event.preventDefault();
@@ -331,7 +378,22 @@ export default function AdminIntakes() {
         </section>
 
         <section className="rounded-3xl border border-outline-variant bg-surface-container p-5 sm:p-7">
-          <h2 className="text-xl font-bold text-on-surface">Import student roster</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-bold text-on-surface">Import student roster</h2>
+            <button
+              type="button"
+              aria-expanded={showAddStudentForm}
+              onClick={() => {
+                setShowAddStudentForm((current) => !current);
+                setAddStudentError('');
+                setAddStudentNotice('');
+              }}
+              disabled={!selectedIntakeId}
+              className="rounded-xl border border-primary px-4 py-2 font-semibold text-primary disabled:opacity-50"
+            >
+              {showAddStudentForm ? 'Cancel' : 'Add single student'}
+            </button>
+          </div>
           <p className="mt-2 text-sm text-on-surface-variant">
             Upload an .xlsx workbook with RG_NUM, RG_CANDNAME, CO_NAME, Email, and Phone No columns.
             RG_NUM is saved as the JAMB registration number; matric numbers are left blank.
@@ -381,6 +443,102 @@ export default function AdminIntakes() {
             <p className="mt-3 text-sm text-on-surface-variant">
               New accounts in this intake will use the {selectedIntake.payment_mode_of_entry.toUpperCase()} fee category.
             </p>
+          )}
+
+          {showAddStudentForm && (
+            <form
+              onSubmit={addSingleStudent}
+              className="mt-5 rounded-2xl border border-outline-variant bg-surface-container-low p-4 sm:p-5"
+            >
+              <h3 className="font-semibold text-on-surface">
+                Add a student to {selectedIntake?.name}
+              </h3>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <label className="text-sm font-medium text-on-surface">
+                  Full name
+                  <input
+                    className={`${inputClassName} mt-2`}
+                    value={studentForm.full_name}
+                    onChange={(event) => setStudentForm((current) => ({
+                      ...current,
+                      full_name: event.target.value,
+                    }))}
+                    maxLength={255}
+                    required
+                  />
+                </label>
+                <label className="text-sm font-medium text-on-surface">
+                  Email
+                  <input
+                    type="email"
+                    className={`${inputClassName} mt-2`}
+                    value={studentForm.email}
+                    onChange={(event) => setStudentForm((current) => ({
+                      ...current,
+                      email: event.target.value,
+                    }))}
+                    maxLength={254}
+                    required
+                  />
+                </label>
+                <label className="text-sm font-medium text-on-surface">
+                  JAMB registration number
+                  <input
+                    className={`${inputClassName} mt-2`}
+                    value={studentForm.jamb_registration_number}
+                    onChange={(event) => setStudentForm((current) => ({
+                      ...current,
+                      jamb_registration_number: event.target.value,
+                    }))}
+                    maxLength={40}
+                    required
+                  />
+                </label>
+                <label className="text-sm font-medium text-on-surface">
+                  Department
+                  <input
+                    className={`${inputClassName} mt-2`}
+                    value={studentForm.department}
+                    onChange={(event) => setStudentForm((current) => ({
+                      ...current,
+                      department: event.target.value,
+                    }))}
+                    maxLength={255}
+                    required
+                  />
+                </label>
+                <label className="text-sm font-medium text-on-surface sm:col-span-2">
+                  Phone number (optional)
+                  <input
+                    type="tel"
+                    className={`${inputClassName} mt-2`}
+                    value={studentForm.phone_number}
+                    onChange={(event) => setStudentForm((current) => ({
+                      ...current,
+                      phone_number: event.target.value,
+                    }))}
+                    maxLength={30}
+                  />
+                </label>
+              </div>
+              {addStudentError && (
+                <div role="alert" className="mt-4 rounded-xl border border-error/40 bg-error/10 p-3 text-sm text-error">
+                  {addStudentError}
+                </div>
+              )}
+              {addStudentNotice && (
+                <div role="status" className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-sm text-primary">
+                  {addStudentNotice}
+                </div>
+              )}
+              <button
+                type="submit"
+                disabled={addingStudent || !selectedIntakeId}
+                className="mt-4 rounded-xl bg-primary px-5 py-3 font-semibold text-on-primary disabled:opacity-50"
+              >
+                {addingStudent ? 'Adding student…' : 'Add student'}
+              </button>
+            </form>
           )}
 
           <div className="mt-5 flex flex-wrap gap-3">
