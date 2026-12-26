@@ -161,7 +161,7 @@ export default function Login() {
                 Welcome Back
               </h1>
               <p className="mt-2 font-body-md text-body-md text-on-surface-variant">
-                Sign in with your email and password. Intake students can view notices and make payments before full portal access is enabled.
+                Sign in with your email and password. First-time intake students should use “Set up your account” below with their roster email and JAMB number to receive a password setup link. Your JAMB number is not your password.
               </p>
             </div>
 
